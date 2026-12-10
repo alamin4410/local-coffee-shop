@@ -8,7 +8,7 @@ Every claim we plan to make to the client, with proof. A claim without proof sta
 | 2 | All 6 gallery images load | | Not verified |
 | 3 | All 5 pages share the same navigation and footer | | Not verified |
 | 4 | The site works on mobile, tablet and desktop widths | | Not verified |
-| 5 | The mobile menu opens and closes with mouse, link click and Escape | | Not verified |
+| 5 | The mobile menu opens and closes with mouse, link click and Escape | Verified on `index.html` in S2 (`360x800`) | Verified |
 | 6 | The contact form validates and shows the exact confirmation text | | Not verified |
 | 7 | The site can be used with the keyboard only | | Not verified |
 | 8 | No broken links or console errors | | Not verified |
