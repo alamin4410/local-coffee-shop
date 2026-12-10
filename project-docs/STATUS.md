@@ -10,8 +10,8 @@ Allowed statuses: Not started, In progress, Ready for review, Completed, Blocked
 | S1 | Plan & architecture      | Completed        | project-docs/PLAN.md, FLOW.md reviewed, git commit `c856998` ("docs: add project plan") | Alamin      | 2026-12-10 |
 | S2 | Foundation build         | Completed        | style.css, script.js, index.html; 360px & 1280px browser tests Tested-Passed; git commit `f8084e6` | Alamin      | 2026-12-10 |
 | S3 | All pages                | Completed        | about.html, menu.html, gallery.html, contact.html, style.css, script.js; git commit `c48c954` | Alamin      | 2026-12-10 |
-| S4 | QA & fixes               | Ready for review | QA_REPORT.md, CLAIMS_CHECK.md, evidence/QA_NOTES.md; index.html S2 Tested-Passed, S4 multi-page Chrome & Lighthouse Not tested (DevToolsActivePort ENOENT); git commit ("test: QA report and fixes") | -           | -    |
-| S5 | GitHub & Cloudflare      | Not started      | -                                                                        | -           | -    |
+| S4 | QA & fixes               | Completed        | QA_REPORT.md, CLAIMS_CHECK.md, evidence/QA_NOTES.md; git commit `8e04bbb` | Alamin      | 2026-12-10 |
+| S5 | GitHub & Cloudflare      | Ready for review | DEPLOY.md refined, 7-file check passed, preview checklist ready; git commit ("docs: deployment guide") | -           | -    |
 | S6 | Live check & handover    | Not started      | -                                                                        | -           | -    |
 
 ## Exit criteria (summary; full detail in DEFINITION_OF_DONE.md)
@@ -34,3 +34,5 @@ Allowed statuses: Not started, In progress, Ready for review, Completed, Blocked
 - 2026-12-10 S3: built about.html, menu.html, gallery.html (Pastries URL: https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&auto=format&fit=crop&q=80), contact.html, updated style.css and script.js. Browser verification Not tested (Chrome DevToolsActivePort unavailable). Ready for owner review.
 - 2026-12-10 S3: approved by Alamin (2026-12-10).
 - 2026-12-10 S4: created QA_REPORT.md, evidence/QA_NOTES.md, updated CLAIMS_CHECK.md. S2 index.html Tested-Passed; S4 multi-page Chrome & Lighthouse Not tested (Chrome DevToolsActivePort ENOENT). Ready for owner review.
+- 2026-12-10 S4: approved by Alamin (2026-12-10).
+- 2026-12-10 S5: verified repo cleanliness (7 files in coffee-shop-website/, .gitignore present), refined DEPLOY.md with preview URL checklist. Did not push or touch Cloudflare. Ready for owner review.

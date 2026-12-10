@@ -19,8 +19,11 @@ Cloudflare's current default path for static sites (Pages or Workers static asse
 5. Share only the preview URL until the go-live blockers are clear.
 6. Connect the real domain only after `06-handover/GO_LIVE_CHECKLIST.md` is clear.
 
-## C. After deployment (S5 checks, by the owner)
-- Every page opens from the preview URL.
-- Navigation, images, map, social links work.
-- Test on a real phone.
-- Record the preview URL and date in STATUS.md evidence.
+## C. After deployment (S5 preview URL checklist, by the owner)
+- [ ] Every page opens from the preview URL (`/`, `/about.html`, `/menu.html`, `/gallery.html`, `/contact.html`) with HTTP 200.
+- [ ] Navigation highlights the current page on all 5 pages (`aria-current="page"`).
+- [ ] Mobile hamburger menu (`< 768px`) opens, closes, and closes on `Escape` and link click.
+- [ ] All 12 menu items, 3 team cards, and 6 gallery images load cleanly.
+- [ ] Contact form shows `"Thank you! Your message has been sent."` without reloading; `tel:`, `mailto:`, Google Map iframe, and social links work.
+- [ ] Test on a real phone (iOS/Android) and in Firefox, Safari, Edge.
+- [ ] Record the preview URL and date in `project-docs/STATUS.md` evidence.
