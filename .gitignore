@@ -1,0 +1,13 @@
+# OS
+.DS_Store
+Thumbs.db
+# Editors
+.vscode/
+.idea/
+*.swp
+# Logs and temp
+*.log
+tmp/
+# Secrets (none expected in this project, kept as a safety net)
+.env
+.env.*
