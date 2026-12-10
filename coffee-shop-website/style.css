@@ -227,6 +227,187 @@ p {
   gap: 0.5rem;
 }
 
+/* 9. About / Team */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.team-card {
+  background-color: var(--white);
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(44, 44, 44, 0.08);
+}
+
+.team-avatar {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  margin: 0 auto 1rem;
+  object-fit: cover;
+}
+
+.team-role {
+  color: var(--primary);
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+/* 10. Menu grid */
+.menu-category {
+  margin-bottom: 2.5rem;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.menu-card {
+  background-color: var(--white);
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 4px 12px rgba(44, 44, 44, 0.08);
+}
+
+.menu-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.menu-card-header h3 {
+  margin-bottom: 0;
+}
+
+.menu-price {
+  font-weight: 700;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.menu-card p {
+  margin-bottom: 0;
+}
+
+/* 11. Gallery grid */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.gallery-item {
+  background-color: var(--white);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(44, 44, 44, 0.08);
+}
+
+.gallery-item img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+.gallery-caption {
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* 12. Contact form */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.contact-card {
+  background-color: var(--white);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(44, 44, 44, 0.08);
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #c9b99b;
+  border-radius: 8px;
+  font: inherit;
+  color: var(--text);
+  background-color: var(--white);
+}
+
+/* 13. Contact info and map */
+.contact-info-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.contact-info-list a {
+  color: var(--primary);
+}
+
+.map-card {
+  background-color: var(--white);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 4px 12px rgba(44, 44, 44, 0.08);
+}
+
+.map-frame {
+  width: 100%;
+  height: 350px;
+  border: 0;
+  border-radius: 8px;
+  display: block;
+}
+
+.map-fallback {
+  margin-top: 0.75rem;
+  margin-bottom: 0;
+  text-align: center;
+}
+
+.map-fallback a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
 /* 14. Footer */
 .site-footer {
   background-color: var(--primary);
@@ -288,9 +469,27 @@ p {
     grid-template-columns: repeat(3, 1fr);
   }
 
+  .about-grid,
+  .contact-layout {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .menu-grid,
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .footer-inner {
     flex-direction: row;
     justify-content: space-between;
+  }
+}
+
+@media (min-width: 1024px) {
+  .team-grid,
+  .menu-grid,
+  .gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 

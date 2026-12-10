@@ -26,4 +26,13 @@ document.addEventListener("DOMContentLoaded", () => {
       navToggle.focus();
     }
   });
+
+  const contactForm = document.getElementById("contact-form");
+  if (contactForm) {
+    contactForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      alert("Thank you! Your message has been sent.");
+      contactForm.reset();
+    });
+  }
 });

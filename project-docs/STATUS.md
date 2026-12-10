@@ -8,8 +8,8 @@ Allowed statuses: Not started, In progress, Ready for review, Completed, Blocked
 |----|--------------------------|------------------|--------------------------------------------------------------------------|-------------|------|
 | S0 | Decisions & setup        | Completed        | AGENT_RULES.md, DECISIONS.md, DEFINITION_OF_DONE.md, CHANGE_LOG.md, BRIEF.md, folder structure, git commit `719cbae` | Alamin      | 2026-12-10 |
 | S1 | Plan & architecture      | Completed        | project-docs/PLAN.md, FLOW.md reviewed, git commit `c856998` ("docs: add project plan") | Alamin      | 2026-12-10 |
-| S2 | Foundation build         | Ready for review | style.css, script.js, index.html; 360px & 1280px browser tests Tested-Passed; git commit ("feat: foundation and home page") | -           | -    |
-| S3 | All pages                | Not started      | -                                                                        | -           | -    |
+| S2 | Foundation build         | Completed        | style.css, script.js, index.html; 360px & 1280px browser tests Tested-Passed; git commit `f8084e6` | Alamin      | 2026-12-10 |
+| S3 | All pages                | Ready for review | about.html, menu.html, gallery.html, contact.html, style.css, script.js; browser verification Not tested (Chrome DevToolsActivePort unavailable); git commit ("feat: add remaining pages") | -           | -    |
 | S4 | QA & fixes               | Not started      | -                                                                        | -           | -    |
 | S5 | GitHub & Cloudflare      | Not started      | -                                                                        | -           | -    |
 | S6 | Live check & handover    | Not started      | -                                                                        | -           | -    |
@@ -30,3 +30,5 @@ Allowed statuses: Not started, In progress, Ready for review, Completed, Blocked
 - 2026-12-10 S1: created project-docs/PLAN.md, compared BRIEF.md vs CONTENT_SPEC.md, reviewed FLOW.md (no changes needed). Ready for owner review.
 - 2026-12-10 S1: approved by Alamin (2026-12-10).
 - 2026-12-10 S2: built style.css, script.js, index.html; verified 360px & 1280px in Chrome (no console errors, no horizontal scroll, menu open/close/Escape/link-click Tested-Passed). Ready for owner review.
+- 2026-12-10 S2: approved by Alamin (2026-12-10).
+- 2026-12-10 S3: built about.html, menu.html, gallery.html (Pastries URL: https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&auto=format&fit=crop&q=80), contact.html, updated style.css and script.js. Browser verification Not tested (Chrome DevToolsActivePort unavailable). Ready for owner review.

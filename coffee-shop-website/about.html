@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Local Coffee Shop</title>
+  <meta name="description" content="Learn about Local Coffee Shop, our story, our mission, and the dedicated team behind every cup and pastry.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="About Us | Local Coffee Shop">
+  <meta property="og:description" content="Learn about Local Coffee Shop, our story, our mission, and our team.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%238B4513'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E%E2%98%95%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar" aria-label="Main navigation">
+        <a href="index.html" class="logo">Local Coffee Shop</a>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">&#9776;</button>
+        <ul id="nav-links" class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html" aria-current="page">About</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section container">
+    <h1 class="section-title">About Local Coffee Shop</h1>
+
+    <div class="about-grid">
+      <section class="card" aria-labelledby="story-heading">
+        <h2 id="story-heading">Our Story</h2>
+        <p>Local Coffee Shop began with a simple idea: bring neighbors together over freshly roasted coffee and warm, handcrafted pastries made from scratch each morning.</p>
+      </section>
+
+      <section class="card" aria-labelledby="mission-heading">
+        <h2 id="mission-heading">Our Mission</h2>
+        <p>We are guided by a commitment to quality ingredients and a focus on community, creating a welcoming space where every guest feels at home.</p>
+      </section>
+    </div>
+
+    <section aria-labelledby="team-heading">
+      <h2 id="team-heading" class="section-title">Team Members</h2>
+      <div class="team-grid">
+        <article class="team-card">
+          <svg class="team-avatar" width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="Jane Smith avatar">
+            <circle cx="75" cy="75" r="75" fill="#8B4513"/>
+            <text x="50%" y="53%" dominant-baseline="middle" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="44" font-weight="bold">JS</text>
+          </svg>
+          <h3>Jane Smith</h3>
+          <p class="team-role">Head Barista</p>
+        </article>
+
+        <article class="team-card">
+          <svg class="team-avatar" width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="John Doe avatar">
+            <circle cx="75" cy="75" r="75" fill="#8B4513"/>
+            <text x="50%" y="53%" dominant-baseline="middle" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="44" font-weight="bold">JD</text>
+          </svg>
+          <h3>John Doe</h3>
+          <p class="team-role">Master Baker</p>
+        </article>
+
+        <article class="team-card">
+          <svg class="team-avatar" width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="Sarah Johnson avatar">
+            <circle cx="75" cy="75" r="75" fill="#8B4513"/>
+            <text x="50%" y="53%" dominant-baseline="middle" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="44" font-weight="bold">SJ</text>
+          </svg>
+          <h3>Sarah Johnson</h3>
+          <p class="team-role">Manager</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Local Coffee Shop. All rights reserved.</p>
+      <ul class="social-links">
+        <li><a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a></li>
+        <li><a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a></li>
+        <li><a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter">Twitter</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
