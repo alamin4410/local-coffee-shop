@@ -275,6 +275,7 @@ p {
   box-shadow: 0 0 0 2px var(--primary);
   margin: 0 auto 1.25rem;
   object-fit: cover;
+  object-position: top center;
 }
 
 .team-role {
