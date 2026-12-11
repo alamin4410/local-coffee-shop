@@ -339,10 +339,10 @@ p {
 .team-card {
   background-color: var(--white);
   border-radius: 12px;
-  border-top: 1px solid rgba(139, 69, 19, 0.12);
-  border-bottom: 1px solid rgba(139, 69, 19, 0.12);
-  border-left: 4px solid var(--primary);
-  border-right: 4px solid var(--primary);
+  border-top: 4px solid var(--primary);
+  border-bottom: 4px solid var(--primary);
+  border-left: 1px solid rgba(139, 69, 19, 0.12);
+  border-right: 1px solid rgba(139, 69, 19, 0.12);
   padding: 1.75rem 1.5rem;
   text-align: center;
   box-shadow: 0 4px 12px rgba(44, 44, 44, 0.08);
