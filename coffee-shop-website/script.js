@@ -78,12 +78,48 @@ document.addEventListener("DOMContentLoaded", () => {
   const reviewsList = document.getElementById("reviews-list");
   if (reviewsList) {
     const defaultReviews = [
-      { name: "Tanvir Ahmed", rating: 5, comment: "The espresso and butter croissants are consistently fresh. My favorite morning spot in town." },
-      { name: "Nusrat Jahan", rating: 5, comment: "Warm, cozy atmosphere and genuinely friendly service. The iced latte is a must-try." },
-      { name: "Rafiqul Islam", rating: 5, comment: "Great place to relax with friends. Their cinnamon rolls are soft, warm, and never overly sweet." },
-      { name: "Farhana Yasmin", rating: 4, comment: "Calm seating, clean interior, and rich cappuccino foam. Ideal for a quiet afternoon break." },
-      { name: "Mahfuzur Rahman", rating: 5, comment: "Consistent quality every single visit. The chai latte and blueberry muffin pair wonderfully." },
-      { name: "Sadia Afrin", rating: 5, comment: "Freshly baked pastries and aromatic coffee that make you feel right at home." }
+      {
+        name: "তানভীর আহমেদ",
+        source: "Google",
+        avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+        rating: 5,
+        comment: "ফরিদপুরে এমন চমৎকার এসপ্রেসো আর ক্রোয়াসাঁ আগে পাইনি! পরিবেশটা খুবই শান্ত ও আরামদায়ক।"
+      },
+      {
+        name: "নুসরাত জাহান",
+        source: "Facebook",
+        avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80",
+        rating: 5,
+        comment: "বন্ধুদের নিয়ে আড্ডা দেওয়ার জন্য দারুণ জায়গা। ওদের আইসড ল্যাটে আর চকলেট চিপ কুকি অসাধারণ।"
+      },
+      {
+        name: "রফিকুল ইসলাম",
+        source: "Google",
+        avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
+        rating: 5,
+        comment: "সার্ভিস খুব ভালো এবং পেস্ট্রিগুলো একদম ফ্রেশ। সকালে কফি খাওয়ার জন্য আমার পছন্দের জায়গা।"
+      },
+      {
+        name: "ফারহানা ইয়াসমিন",
+        source: "Facebook",
+        avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&auto=format&fit=crop&q=80",
+        rating: 4,
+        comment: "পরিচ্ছন্ন ইন্টেরিয়র আর দারুণ ক্যাপুচিনো। বিকেলে একটু সময় কাটানোর জন্য চমৎকার পরিবেশ।"
+      },
+      {
+        name: "মাহফুজুর রহমান",
+        source: "Google",
+        avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80",
+        rating: 5,
+        comment: "প্রতিবারই কফির মান একই রকম ভালো পাই। চাই ল্যাটে আর ব্লুবেরি মাফিন দারুণ লাগে।"
+      },
+      {
+        name: "সাদিয়া আফরিন",
+        source: "Facebook",
+        avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&auto=format&fit=crop&q=80",
+        rating: 5,
+        comment: "গরম দারুচিনি রোল আর তাজা কফির ঘ্রাণ—সব মিলিয়ে একদম ঘরোয়া ও আন্তরিক পরিবেশ।"
+      }
     ];
 
     const prevBtn = document.getElementById("reviews-prev");
@@ -115,6 +151,39 @@ document.addEventListener("DOMContentLoaded", () => {
         const card = document.createElement("article");
         card.className = "review-card";
 
+        const header = document.createElement("div");
+        header.className = "review-header";
+
+        if (rev.avatar) {
+          const img = document.createElement("img");
+          img.className = "review-avatar";
+          img.src = rev.avatar;
+          img.alt = rev.name;
+          img.width = 44;
+          img.height = 44;
+          img.loading = "lazy";
+          header.appendChild(img);
+        } else {
+          const fallback = document.createElement("span");
+          fallback.className = "review-avatar-fallback";
+          fallback.textContent = rev.name.charAt(0).toUpperCase();
+          header.appendChild(fallback);
+        }
+
+        const meta = document.createElement("div");
+        meta.className = "review-meta";
+
+        const author = document.createElement("strong");
+        author.className = "review-author";
+        author.textContent = rev.name;
+
+        const source = document.createElement("span");
+        source.className = "review-source";
+        source.textContent = rev.source ? `via ${rev.source}` : "Verified Guest";
+
+        meta.append(author, source);
+        header.appendChild(meta);
+
         const stars = document.createElement("div");
         stars.className = "review-stars";
         stars.textContent = "★".repeat(rev.rating) + "☆".repeat(5 - rev.rating);
@@ -122,11 +191,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const comment = document.createElement("p");
         comment.textContent = rev.comment;
 
-        const author = document.createElement("strong");
-        author.className = "review-author";
-        author.textContent = `— ${rev.name}`;
-
-        card.append(stars, comment, author);
+        card.append(header, stars, comment);
         reviewsList.appendChild(card);
       });
       updateCarousel();
