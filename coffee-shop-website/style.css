@@ -223,9 +223,8 @@ p {
 }
 
 .feature-card {
-  padding: 0;
-  overflow: hidden;
-  border-top: none;
+  padding: 1rem 1rem 1.5rem;
+  border-top: 4px solid var(--primary);
 }
 
 .feature-media {
@@ -237,10 +236,15 @@ p {
   height: 120px;
   object-fit: cover;
   object-position: center;
+  border-radius: 8px;
+}
+
+.feature-card:nth-child(1) .feature-photo {
+  object-position: center 20%;
 }
 
 .feature-card:nth-child(2) .feature-photo {
-  object-position: center 72%;
+  object-position: center 88%;
 }
 
 .feature-icon {
@@ -260,7 +264,7 @@ p {
 }
 
 .feature-body {
-  padding: 2rem 1.5rem 1.5rem;
+  padding: 2rem 0.5rem 0;
 }
 
 .feature-body p {
