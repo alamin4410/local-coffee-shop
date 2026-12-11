@@ -74,39 +74,109 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Customer Reviews: load approved reviews + submit new review
+  // Customer Reviews Carousel: 6 built-in Bengali reviews + approved API reviews
   const reviewsList = document.getElementById("reviews-list");
   if (reviewsList) {
+    const defaultReviews = [
+      { name: "Tanvir Ahmed", rating: 5, comment: "The espresso and butter croissants are consistently fresh. My favorite morning spot in town." },
+      { name: "Nusrat Jahan", rating: 5, comment: "Warm, cozy atmosphere and genuinely friendly service. The iced latte is a must-try." },
+      { name: "Rafiqul Islam", rating: 5, comment: "Great place to relax with friends. Their cinnamon rolls are soft, warm, and never overly sweet." },
+      { name: "Farhana Yasmin", rating: 4, comment: "Calm seating, clean interior, and rich cappuccino foam. Ideal for a quiet afternoon break." },
+      { name: "Mahfuzur Rahman", rating: 5, comment: "Consistent quality every single visit. The chai latte and blueberry muffin pair wonderfully." },
+      { name: "Sadia Afrin", rating: 5, comment: "Freshly baked pastries and aromatic coffee that make you feel right at home." }
+    ];
+
+    const prevBtn = document.getElementById("reviews-prev");
+    const nextBtn = document.getElementById("reviews-next");
+    let currentIndex = 0;
+    let totalItems = 0;
+
+    const getVisibleCount = () => {
+      if (window.innerWidth >= 1024) return 4;
+      if (window.innerWidth >= 768) return 2;
+      return 1;
+    };
+
+    const updateCarousel = () => {
+      const firstCard = reviewsList.querySelector(".review-card");
+      if (!firstCard) return;
+      const visible = getVisibleCount();
+      const maxIndex = Math.max(0, totalItems - visible);
+      if (currentIndex > maxIndex) currentIndex = 0;
+      if (currentIndex < 0) currentIndex = maxIndex;
+      const stepPx = firstCard.getBoundingClientRect().width + 16;
+      reviewsList.style.transform = `translateX(-${currentIndex * stepPx}px)`;
+    };
+
+    const renderReviews = (items) => {
+      reviewsList.innerHTML = "";
+      totalItems = items.length;
+      items.forEach((rev) => {
+        const card = document.createElement("article");
+        card.className = "review-card";
+
+        const stars = document.createElement("div");
+        stars.className = "review-stars";
+        stars.textContent = "★".repeat(rev.rating) + "☆".repeat(5 - rev.rating);
+
+        const comment = document.createElement("p");
+        comment.textContent = rev.comment;
+
+        const author = document.createElement("strong");
+        author.className = "review-author";
+        author.textContent = `— ${rev.name}`;
+
+        card.append(stars, comment, author);
+        reviewsList.appendChild(card);
+      });
+      updateCarousel();
+    };
+
+    renderReviews(defaultReviews);
+
     fetch("/api/reviews")
       .then((res) => res.json())
       .then((data) => {
-        if (!data.ok || !data.reviews.length) {
-          reviewsList.innerHTML = '<p class="reviews-empty">No reviews published yet. Be the first to share your experience!</p>';
-          return;
+        if (data.ok && Array.isArray(data.reviews) && data.reviews.length) {
+          renderReviews([...data.reviews, ...defaultReviews]);
         }
-        reviewsList.innerHTML = "";
-        data.reviews.forEach((rev) => {
-          const card = document.createElement("article");
-          card.className = "review-card";
-
-          const stars = document.createElement("div");
-          stars.className = "review-stars";
-          stars.textContent = "★".repeat(rev.rating) + "☆".repeat(5 - rev.rating);
-
-          const comment = document.createElement("p");
-          comment.textContent = rev.comment;
-
-          const author = document.createElement("strong");
-          author.className = "review-author";
-          author.textContent = `— ${rev.name}`;
-
-          card.append(stars, comment, author);
-          reviewsList.appendChild(card);
-        });
       })
-      .catch(() => {
-        reviewsList.innerHTML = '<p class="reviews-empty">Reviews will appear here once connected to the backend.</p>';
+      .catch(() => {});
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        currentIndex -= 1;
+        updateCarousel();
       });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        currentIndex += 1;
+        updateCarousel();
+      });
+    }
+
+    window.addEventListener("resize", updateCarousel);
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!prefersReduced) {
+      let timer = setInterval(() => {
+        currentIndex += 1;
+        updateCarousel();
+      }, 1000);
+
+      const carousel = reviewsList.closest(".reviews-carousel");
+      if (carousel) {
+        carousel.addEventListener("mouseenter", () => clearInterval(timer));
+        carousel.addEventListener("mouseleave", () => {
+          timer = setInterval(() => {
+            currentIndex += 1;
+            updateCarousel();
+          }, 1000);
+        });
+      }
+    }
   }
 
   const reviewForm = document.getElementById("review-form");

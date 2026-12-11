@@ -107,8 +107,12 @@
 
     <section class="section container" aria-labelledby="reviews-heading">
       <h2 id="reviews-heading" class="section-title">Customer Reviews</h2>
-      <div id="reviews-list" class="reviews-grid">
-        <p class="reviews-empty">Loading reviews...</p>
+      <div class="reviews-carousel">
+        <button id="reviews-prev" class="carousel-arrow" type="button" aria-label="Previous review">&#10094;</button>
+        <div class="reviews-viewport">
+          <div id="reviews-list" class="reviews-track"></div>
+        </div>
+        <button id="reviews-next" class="carousel-arrow" type="button" aria-label="Next review">&#10095;</button>
       </div>
     </section>
   </main>
