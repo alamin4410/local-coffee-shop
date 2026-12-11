@@ -81,42 +81,42 @@ document.addEventListener("DOMContentLoaded", () => {
       {
         name: "তানভীর আহমেদ",
         source: "Google",
-        avatar: "https://images.unsplash.com/photo-1757744705465-ea08b0ddc38a?w=200&auto=format&fit=crop&q=80",
+        avatar: "https://images.unsplash.com/photo-1653055645127-54ec96add7b5?w=200&auto=format&fit=crop&q=80",
         rating: 5,
         comment: "ফরিদপুরে এমন চমৎকার এসপ্রেসো আর ক্রোয়াসাঁ আগে পাইনি! পরিবেশটা খুবই শান্ত ও আরামদায়ক।"
       },
       {
         name: "নুসরাত জাহান",
         source: "Facebook",
-        avatar: "https://images.unsplash.com/photo-1789500381106-ba13068a6520?w=200&auto=format&fit=crop&q=80",
+        avatar: "https://images.unsplash.com/photo-1718048170732-0ef8a77fce9e?w=200&auto=format&fit=crop&q=80",
         rating: 5,
         comment: "বন্ধুদের নিয়ে আড্ডা দেওয়ার জন্য দারুণ জায়গা। ওদের আইসড ল্যাটে আর চকলেট চিপ কুকি অসাধারণ।"
       },
       {
         name: "রফিকুল ইসলাম",
         source: "Google",
-        avatar: "https://images.unsplash.com/photo-1774437678561-c321687f6986?w=200&auto=format&fit=crop&q=80",
+        avatar: "https://images.unsplash.com/photo-1641260783083-a0af6cf964ca?w=200&auto=format&fit=crop&q=80",
         rating: 5,
         comment: "সার্ভিস খুব ভালো এবং পেস্ট্রিগুলো একদম ফ্রেশ। সকালে কফি খাওয়ার জন্য আমার পছন্দের জায়গা।"
       },
       {
         name: "ফারহানা ইয়াসমিন",
         source: "Facebook",
-        avatar: "https://images.unsplash.com/photo-1759840278381-bf7d5e332050?w=200&auto=format&fit=crop&q=80",
+        avatar: "https://images.unsplash.com/photo-1654337505497-5da7e04f4b5e?w=200&auto=format&fit=crop&q=80",
         rating: 4,
         comment: "পরিচ্ছন্ন ইন্টেরিয়র আর দারুণ ক্যাপুচিনো। বিকেলে একটু সময় কাটানোর জন্য চমৎকার পরিবেশ।"
       },
       {
         name: "মাহফুজুর রহমান",
         source: "Google",
-        avatar: "https://images.unsplash.com/photo-1778692258270-bc0e80e975c0?w=200&auto=format&fit=crop&q=80",
+        avatar: "https://images.unsplash.com/photo-1667552094726-6d4f0c80d836?w=200&auto=format&fit=crop&q=80",
         rating: 5,
         comment: "প্রতিবারই কফির মান একই রকম ভালো পাই। চাই ল্যাটে আর ব্লুবেরি মাফিন দারুণ লাগে।"
       },
       {
         name: "সাদিয়া আফরিন",
         source: "Facebook",
-        avatar: "https://images.unsplash.com/photo-1463335361701-e90f4c5045d0?w=200&auto=format&fit=crop&q=80",
+        avatar: "https://images.unsplash.com/photo-1654729504239-8c2abeb26d96?w=200&auto=format&fit=crop&q=80",
         rating: 5,
         comment: "গরম দারুচিনি রোল আর তাজা কফির ঘ্রাণ—সব মিলিয়ে একদম ঘরোয়া ও আন্তরিক পরিবেশ।"
       }
