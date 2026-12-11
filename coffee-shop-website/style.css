@@ -272,6 +272,12 @@ p {
   margin-bottom: 2.5rem;
 }
 
+.menu-category h2 {
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--primary);
+  margin-bottom: 1.5rem;
+}
+
 .menu-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -281,14 +287,21 @@ p {
 .menu-card {
   background-color: var(--white);
   border-radius: 12px;
+  border-left: 4px solid var(--primary);
   padding: 1.25rem;
   box-shadow: 0 4px 12px rgba(44, 44, 44, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(44, 44, 44, 0.12);
 }
 
 .menu-card-header {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: 0.75rem;
   margin-bottom: 0.5rem;
 }
@@ -300,6 +313,10 @@ p {
 .menu-price {
   font-weight: 700;
   color: var(--primary);
+  background-color: var(--secondary);
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
   white-space: nowrap;
 }
 
