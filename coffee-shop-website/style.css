@@ -239,6 +239,13 @@ p {
   margin-bottom: 2.5rem;
 }
 
+.about-grid .card {
+  border: 1px solid rgba(139, 69, 19, 0.12);
+  border-top: 4px solid var(--primary);
+  text-align: left;
+  padding: 1.75rem;
+}
+
 .team-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -248,22 +255,38 @@ p {
 .team-card {
   background-color: var(--white);
   border-radius: 12px;
-  padding: 1.5rem;
+  border: 1px solid rgba(139, 69, 19, 0.12);
+  padding: 1.75rem 1.5rem;
   text-align: center;
   box-shadow: 0 4px 12px rgba(44, 44, 44, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(44, 44, 44, 0.12);
 }
 
 .team-avatar {
   width: 150px;
   height: 150px;
   border-radius: 50%;
-  margin: 0 auto 1rem;
+  border: 4px solid var(--secondary);
+  box-shadow: 0 0 0 2px var(--primary);
+  margin: 0 auto 1.25rem;
   object-fit: cover;
 }
 
 .team-role {
+  display: inline-block;
   color: var(--primary);
+  background-color: var(--secondary);
+  border: 1px solid rgba(139, 69, 19, 0.2);
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
   font-weight: 600;
+  margin-top: 0.25rem;
   margin-bottom: 0;
 }
 
