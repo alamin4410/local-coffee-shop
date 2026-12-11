@@ -64,6 +64,11 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         showFeedback(feedback, data.message);
         contactForm.reset();
+        submitBtn.hidden = true;
+        setTimeout(() => {
+          feedback.hidden = true;
+          submitBtn.hidden = false;
+        }, 6000);
       } catch (err) {
         showFeedback(feedback, err.message || "Something went wrong. Please try again.", true);
       } finally {
@@ -274,6 +279,11 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         showFeedback(feedback, data.message);
         reviewForm.reset();
+        submitBtn.hidden = true;
+        setTimeout(() => {
+          feedback.hidden = true;
+          submitBtn.hidden = false;
+        }, 6000);
       } catch (err) {
         showFeedback(feedback, err.message || "Something went wrong. Please try again.", true);
       } finally {

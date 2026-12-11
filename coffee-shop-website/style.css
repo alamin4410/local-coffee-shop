@@ -528,6 +528,10 @@ p {
   gap: 1rem;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .form-feedback {
   margin-top: 1rem;
   padding: 0.85rem 1rem;
