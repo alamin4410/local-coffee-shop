@@ -229,7 +229,7 @@ document.addEventListener("DOMContentLoaded", () => {
       let timer = setInterval(() => {
         currentIndex += 1;
         updateCarousel();
-      }, 1000);
+      }, 3500);
 
       const carousel = reviewsList.closest(".reviews-carousel");
       if (carousel) {
@@ -238,7 +238,7 @@ document.addEventListener("DOMContentLoaded", () => {
           timer = setInterval(() => {
             currentIndex += 1;
             updateCarousel();
-          }, 1000);
+          }, 3500);
         });
       }
     }

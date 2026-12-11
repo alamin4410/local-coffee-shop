@@ -550,6 +550,14 @@ p {
 }
 
 /* Reviews Carousel & Admin */
+.reviews-wide {
+  width: 100%;
+  max-width: 92%;
+  margin: 0 auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
 .reviews-carousel {
   display: flex;
   align-items: center;
@@ -564,7 +572,7 @@ p {
 .reviews-track {
   display: flex;
   gap: 1rem;
-  transition: transform 0.4s ease;
+  transition: transform 0.65s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 .review-card {
