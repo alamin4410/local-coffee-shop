@@ -511,6 +511,7 @@ p {
 }
 
 .form-group input,
+.form-group select,
 .form-group textarea {
   width: 100%;
   padding: 0.65rem 0.75rem;
@@ -519,6 +520,141 @@ p {
   font: inherit;
   color: var(--text);
   background-color: var(--white);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.form-feedback {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  background-color: var(--secondary);
+  border-left: 4px solid var(--primary);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.form-feedback.is-error {
+  border-left-color: #b91c1c;
+  color: #7f1d1d;
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Reviews & Admin */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.reviews-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  margin-bottom: 0;
+}
+
+.review-card {
+  background-color: var(--white);
+  border-radius: 12px;
+  border-top: 4px solid var(--primary);
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 4px 12px rgba(44, 44, 44, 0.08);
+}
+
+.review-stars {
+  color: var(--primary);
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.review-author {
+  color: var(--primary);
+}
+
+.review-form-card {
+  background-color: var(--white);
+  border-radius: 12px;
+  border-top: 4px solid var(--primary);
+  border-bottom: 4px solid var(--primary);
+  padding: 1.75rem;
+  max-width: 680px;
+  margin: 0 auto;
+  box-shadow: 0 4px 12px rgba(44, 44, 44, 0.08);
+}
+
+.admin-section {
+  margin-bottom: 2.5rem;
+}
+
+.admin-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.admin-item {
+  background-color: var(--white);
+  border-radius: 12px;
+  border-left: 4px solid var(--primary);
+  padding: 1.25rem;
+  box-shadow: 0 4px 12px rgba(44, 44, 44, 0.08);
+}
+
+.admin-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.admin-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.badge {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.badge-ok {
+  background-color: var(--secondary);
+  color: var(--primary);
+}
+
+.badge-pending {
+  background-color: var(--primary);
+  color: var(--white);
+}
+
+.btn-sm,
+.btn-outline {
+  border: 1px solid var(--primary);
+  background-color: var(--white);
+  color: var(--primary);
+  border-radius: 6px;
+  padding: 0.4rem 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-danger {
+  border-color: #b91c1c;
+  color: #b91c1c;
 }
 
 /* 13. Contact info and map */

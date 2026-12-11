@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel | Local Coffee Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar" aria-label="Admin navigation">
+        <a href="index.html" class="logo">Local Coffee Shop — Admin</a>
+        <ul class="nav-links" style="visibility: visible; max-height: none;">
+          <li><a href="index.html">View Site</a></li>
+          <li><button id="admin-logout" class="btn-outline" type="button" hidden>Logout</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section container">
+    <h1 class="section-title">Admin Dashboard</h1>
+
+    <section id="admin-login-card" class="hours-card">
+      <h2>Admin Login</h2>
+      <form id="admin-login-form">
+        <div class="form-group">
+          <label for="admin-password">Admin Password</label>
+          <input id="admin-password" type="password" required placeholder="Enter admin password">
+        </div>
+        <button type="submit" class="btn">Login</button>
+        <div id="admin-login-error" class="form-feedback is-error" hidden></div>
+      </form>
+    </section>
+
+    <div id="admin-dashboard" hidden>
+      <section class="admin-section">
+        <h2>Customer Reviews (Moderation)</h2>
+        <div id="admin-reviews-list" class="admin-list"></div>
+      </section>
+
+      <section class="admin-section">
+        <h2>Contact Messages Inbox</h2>
+        <div id="admin-messages-list" class="admin-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const loginCard = document.getElementById("admin-login-card");
+    const dashboard = document.getElementById("admin-dashboard");
+    const loginForm = document.getElementById("admin-login-form");
+    const loginError = document.getElementById("admin-login-error");
+    const logoutBtn = document.getElementById("admin-logout");
+
+    let adminToken = sessionStorage.getItem("adminToken") || "";
+
+    const api = (path, options = {}) =>
+      fetch(path, {
+        ...options,
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${adminToken}`,
+          ...(options.headers || {})
+        }
+      });
+
+    const escapeText = (str) => {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    };
+
+    async function loadDashboard() {
+      const [msgRes, revRes] = await Promise.all([
+        api("/api/admin/messages"),
+        api("/api/admin/reviews")
+      ]);
+
+      if (msgRes.status === 401 || revRes.status === 401) {
+        sessionStorage.removeItem("adminToken");
+        adminToken = "";
+        loginCard.hidden = false;
+        dashboard.hidden = true;
+        logoutBtn.hidden = true;
+        return false;
+      }
+
+      const { messages } = await msgRes.json();
+      const { reviews } = await revRes.json();
+
+      loginCard.hidden = true;
+      dashboard.hidden = false;
+      logoutBtn.hidden = false;
+
+      const revContainer = document.getElementById("admin-reviews-list");
+      revContainer.innerHTML = reviews.length
+        ? reviews.map((r) => `
+          <div class="admin-item">
+            <div class="admin-item-head">
+              <strong>${escapeText(r.name)}</strong> (${r.rating} ★)
+              <span class="badge ${r.status === "approved" ? "badge-ok" : "badge-pending"}">${r.status}</span>
+            </div>
+            <p>${escapeText(r.comment)}</p>
+            <div class="admin-actions">
+              <button class="btn-sm" onclick="toggleReview(${r.id}, '${r.status === "approved" ? "pending" : "approved"}')">
+                ${r.status === "approved" ? "Unpublish" : "Approve & Publish"}
+              </button>
+              <button class="btn-sm btn-danger" onclick="deleteReview(${r.id})">Delete</button>
+            </div>
+          </div>
+        `).join("")
+        : "<p>No reviews yet.</p>";
+
+      const msgContainer = document.getElementById("admin-messages-list");
+      msgContainer.innerHTML = messages.length
+        ? messages.map((m) => `
+          <div class="admin-item">
+            <div class="admin-item-head">
+              <strong>${escapeText(m.name)}</strong> (${escapeText(m.email)})
+              <span class="badge ${m.is_read ? "badge-ok" : "badge-pending"}">${m.is_read ? "Read" : "Unread"}</span>
+            </div>
+            <p><strong>Subject:</strong> ${escapeText(m.subject)}</p>
+            <p>${escapeText(m.message)}</p>
+            <div class="admin-actions">
+              <button class="btn-sm" onclick="toggleMessage(${m.id}, ${m.is_read ? 0 : 1})">
+                ${m.is_read ? "Mark Unread" : "Mark Read"}
+              </button>
+              <button class="btn-sm btn-danger" onclick="deleteMessage(${m.id})">Delete</button>
+            </div>
+          </div>
+        `).join("")
+        : "<p>No messages yet.</p>";
+
+      return true;
+    }
+
+    window.toggleReview = async (id, status) => {
+      await api(`/api/admin/reviews/${id}`, { method: "PATCH", body: JSON.stringify({ status }) });
+      loadDashboard();
+    };
+    window.deleteReview = async (id) => {
+      await api(`/api/admin/reviews/${id}`, { method: "DELETE" });
+      loadDashboard();
+    };
+    window.toggleMessage = async (id, is_read) => {
+      await api(`/api/admin/messages/${id}`, { method: "PATCH", body: JSON.stringify({ is_read }) });
+      loadDashboard();
+    };
+    window.deleteMessage = async (id) => {
+      await api(`/api/admin/messages/${id}`, { method: "DELETE" });
+      loadDashboard();
+    };
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginError.hidden = true;
+      adminToken = document.getElementById("admin-password").value;
+      const ok = await loadDashboard();
+      if (ok) {
+        sessionStorage.setItem("adminToken", adminToken);
+      } else {
+        loginError.textContent = "Invalid password. Please try again.";
+        loginError.hidden = false;
+      }
+    });
+
+    logoutBtn.addEventListener("click", () => {
+      sessionStorage.removeItem("adminToken");
+      adminToken = "";
+      location.reload();
+    });
+
+    if (adminToken) loadDashboard();
+  </script>
+</body>
+</html>
