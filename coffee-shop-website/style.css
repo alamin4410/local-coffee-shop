@@ -225,6 +225,7 @@ p {
 .feature-card {
   padding: 1rem 1rem 1.5rem;
   border-top: 4px solid var(--primary);
+  border-bottom: 4px solid var(--primary);
 }
 
 .feature-media {
@@ -240,11 +241,11 @@ p {
 }
 
 .feature-card:nth-child(1) .feature-photo {
-  object-position: center 20%;
+  object-position: center 40%;
 }
 
 .feature-card:nth-child(2) .feature-photo {
-  object-position: center 88%;
+  object-position: center 75%;
 }
 
 .feature-icon {
