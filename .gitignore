@@ -11,3 +11,5 @@ tmp/
 # Secrets (none expected in this project, kept as a safety net)
 .env
 .env.*
+
+.wrangler/
