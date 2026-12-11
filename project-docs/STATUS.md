@@ -11,8 +11,8 @@ Allowed statuses: Not started, In progress, Ready for review, Completed, Blocked
 | S2 | Foundation build         | Completed        | style.css, script.js, index.html; 360px & 1280px browser tests Tested-Passed; git commit `f8084e6` | Alamin      | 2026-12-10 |
 | S3 | All pages                | Completed        | about.html, menu.html, gallery.html, contact.html, style.css, script.js; git commit `c48c954` | Alamin      | 2026-12-10 |
 | S4 | QA & fixes               | Completed        | QA_REPORT.md, CLAIMS_CHECK.md, evidence/QA_NOTES.md; git commit `8e04bbb` | Alamin      | 2026-12-10 |
-| S5 | GitHub & Cloudflare      | Ready for review | DEPLOY.md refined, 7-file check passed, preview checklist ready; git commit ("docs: deployment guide") | -           | -    |
-| S6 | Live check & handover    | Not started      | -                                                                        | -           | -    |
+| S5 | GitHub & Cloudflare      | Completed        | DEPLOY.md refined, 7-file check passed, preview checklist ready; git commit `f108563` | Alamin      | 2026-12-11 |
+| S6 | Live check & handover    | Ready for review | HOW_TO_USE.md, README.md, 00-START-HERE.md, GO_LIVE_CHECKLIST.md reviewed; git commit ("docs: handover guide") | -           | -    |
 
 ## Exit criteria (summary; full detail in DEFINITION_OF_DONE.md)
 - S0: owner has read and approved all decisions; BRIEF.md contains the original client brief word for word.
@@ -36,3 +36,5 @@ Allowed statuses: Not started, In progress, Ready for review, Completed, Blocked
 - 2026-12-10 S4: created QA_REPORT.md, evidence/QA_NOTES.md, updated CLAIMS_CHECK.md. S2 index.html Tested-Passed; S4 multi-page Chrome & Lighthouse Not tested (Chrome DevToolsActivePort ENOENT). Ready for owner review.
 - 2026-12-10 S4: approved by Alamin (2026-12-10).
 - 2026-12-10 S5: verified repo cleanliness (7 files in coffee-shop-website/, .gitignore present), refined DEPLOY.md with preview URL checklist. Did not push or touch Cloudflare. Ready for owner review.
+- 2026-12-11 S5: approved by Alamin (2026-12-11).
+- 2026-12-11 S6: created HOW_TO_USE.md, finalised README.md Known limitations, updated 00-START-HERE.md, reviewed GO_LIVE_CHECKLIST.md. Ready for owner review and client sign-off.

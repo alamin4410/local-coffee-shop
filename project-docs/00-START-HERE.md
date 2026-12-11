@@ -20,10 +20,10 @@ Rule: a stage starts only after the previous one is "Completed". The agent build
 - 12 menu items, 6 gallery images, 3 team members, a contact form (front-end demo only).
 
 ## Known limitations
-- Contact form does not send messages.
-- Address, phone, email look like samples.
-- Social links are temporary platform links.
-- Only Chrome-based browsers tested by the agent; others checked by the owner.
+- Contact form does not send or store messages (front-end demo only).
+- Address, phone, and email are sample data (`123 Coffee Street`, `(555) 123-4567`, `hello@localcoffeeshop.com`).
+- Social links are temporary platform home-page links.
+- `index.html` passed Chrome `360px`/`1280px` checks in S2; multi-page Chrome QA, Lighthouse, and Firefox/Safari/Edge are `Not tested` and require owner verification.
 
 ## Before going live (blockers)
 See `06-handover/GO_LIVE_CHECKLIST.md`.
