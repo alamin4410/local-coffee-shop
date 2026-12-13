@@ -291,58 +291,217 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Scroll-to-next-page navigation: Home -> About -> Menu -> Gallery -> Contact
+  // Instant zero-reload bidirectional scroll & nav transitions: Home <-> About <-> Menu <-> Gallery <-> Contact
   const pageOrder = ["index.html", "about.html", "menu.html", "gallery.html", "contact.html"];
-  const rawPath = window.location.pathname.split("/").pop() || "index.html";
-  const currentFile = rawPath.endsWith(".html") ? rawPath : `${rawPath}.html`;
-  const pageIdx = pageOrder.indexOf(currentFile);
+  const pageCache = new Map();
 
-  if (pageIdx !== -1 && pageIdx < pageOrder.length - 1) {
-    const nextPage = pageOrder[pageIdx + 1];
-    let bottomScrollCount = 0;
-    let isNavigating = false;
+  const normalizePage = (path) => {
+    const raw = (path || "").split("/").pop() || "index.html";
+    const file = raw.endsWith(".html") ? raw : `${raw}.html`;
+    return pageOrder.includes(file) ? file : "index.html";
+  };
 
-    const atBottom = () =>
-      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 5;
+  // Prefetch all 5 pages in background for 0ms instant switching
+  pageOrder.forEach((file) => {
+    fetch(file)
+      .then((r) => (r.ok ? r.text() : null))
+      .then((html) => {
+        if (html) pageCache.set(file, html);
+      })
+      .catch(() => {});
+  });
 
-    const goNext = () => {
-      if (isNavigating) return;
-      isNavigating = true;
-      window.location.href = nextPage;
-    };
+  const initPageFeatures = () => {
+    // Re-initialize contact form, review form, and reviews carousel on newly swapped <main>
+    const contactForm = document.getElementById("contact-form");
+    if (contactForm && !contactForm.dataset.bound) {
+      contactForm.dataset.bound = "1";
+      const feedback = document.getElementById("contact-feedback");
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      let isSubmitting = false;
 
-    window.addEventListener(
-      "wheel",
-      (e) => {
-        if (e.deltaY > 25 && atBottom()) {
-          bottomScrollCount += 1;
-          if (bottomScrollCount >= 2) {
-            goNext();
+      contactForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (isSubmitting) return;
+        isSubmitting = true;
+        const originalText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+        try {
+          const res = await fetch("/api/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name: contactForm.name.value,
+              email: contactForm.email.value,
+              subject: contactForm.subject.value,
+              message: contactForm.message.value
+            })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) throw new Error(data.error || "Could not send message.");
+          showFeedback(feedback, data.message);
+          contactForm.reset();
+          submitBtn.hidden = true;
+          setTimeout(() => {
+            feedback.hidden = true;
+            submitBtn.hidden = false;
+          }, 6000);
+        } catch (err) {
+          showFeedback(feedback, err.message || "Something went wrong. Please try again.", true);
+        } finally {
+          isSubmitting = false;
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }
+      });
+    }
+
+    const reviewForm = document.getElementById("review-form");
+    if (reviewForm && !reviewForm.dataset.bound) {
+      reviewForm.dataset.bound = "1";
+      const feedback = document.getElementById("review-feedback");
+      const submitBtn = reviewForm.querySelector('button[type="submit"]');
+      let isSubmitting = false;
+
+      reviewForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (isSubmitting) return;
+        isSubmitting = true;
+        const originalText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+        try {
+          const res = await fetch("/api/reviews", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name: reviewForm.name.value,
+              rating: Number(reviewForm.rating.value),
+              comment: reviewForm.comment.value
+            })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) throw new Error(data.error || "Could not submit review.");
+          showFeedback(feedback, data.message);
+          reviewForm.reset();
+          submitBtn.hidden = true;
+          setTimeout(() => {
+            feedback.hidden = true;
+            submitBtn.hidden = false;
+          }, 6000);
+        } catch (err) {
+          showFeedback(feedback, err.message || "Something went wrong. Please try again.", true);
+        } finally {
+          isSubmitting = false;
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }
+      });
+    }
+  };
+
+  let isSwapping = false;
+  const navigateInstant = async (targetFile, scrollPos = "top") => {
+    if (isSwapping) return;
+    isSwapping = true;
+    try {
+      let html = pageCache.get(targetFile);
+      if (!html) {
+        const res = await fetch(targetFile);
+        if (!res.ok) {
+          window.location.href = targetFile;
+          return;
+        }
+        html = await res.text();
+        pageCache.set(targetFile, html);
+      }
+
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const newMain = doc.querySelector("main");
+      const oldMain = document.querySelector("main");
+      if (!newMain || !oldMain) {
+        window.location.href = targetFile;
+        return;
+      }
+
+      oldMain.replaceWith(newMain);
+      document.title = doc.title;
+      history.pushState({ file: targetFile }, "", targetFile);
+
+      if (navLinks) {
+        navLinks.querySelectorAll("a").forEach((a) => {
+          const href = normalizePage(a.getAttribute("href"));
+          if (href === targetFile) {
+            a.setAttribute("aria-current", "page");
+          } else {
+            a.removeAttribute("aria-current");
           }
-        } else if (e.deltaY < 0) {
-          bottomScrollCount = 0;
-        }
-      },
-      { passive: true }
-    );
+        });
+      }
 
-    let touchStartY = 0;
-    window.addEventListener(
-      "touchstart",
-      (e) => {
-        touchStartY = e.touches[0].clientY;
-      },
-      { passive: true }
-    );
-    window.addEventListener(
-      "touchend",
-      (e) => {
-        const deltaY = touchStartY - e.changedTouches[0].clientY;
-        if (deltaY > 50 && atBottom()) {
-          goNext();
+      if (scrollPos === "bottom") {
+        window.scrollTo({ top: document.documentElement.scrollHeight - window.innerHeight, behavior: "instant" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+
+      initPageFeatures();
+    } finally {
+      setTimeout(() => {
+        isSwapping = false;
+      }, 350);
+    }
+  };
+
+  if (navLinks) {
+    navLinks.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", (e) => {
+        const href = a.getAttribute("href");
+        if (href && pageOrder.includes(normalizePage(href))) {
+          e.preventDefault();
+          navigateInstant(normalizePage(href), "top");
         }
-      },
-      { passive: true }
-    );
+      });
+    });
   }
+
+  window.addEventListener("popstate", () => {
+    navigateInstant(normalizePage(window.location.pathname), "top");
+  });
+
+  const atBottom = () =>
+    window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 5;
+  const atTop = () => window.scrollY <= 5;
+
+  window.addEventListener(
+    "wheel",
+    (e) => {
+      if (isSwapping) return;
+      const idx = pageOrder.indexOf(normalizePage(window.location.pathname));
+      if (e.deltaY > 20 && atBottom() && idx < pageOrder.length - 1) {
+        navigateInstant(pageOrder[idx + 1], "top");
+      } else if (e.deltaY < -20 && atTop() && idx > 0) {
+        navigateInstant(pageOrder[idx - 1], "bottom");
+      }
+    },
+    { passive: true }
+  );
+
+  let touchStartY = 0;
+  window.addEventListener("touchstart", (e) => { touchStartY = e.touches[0].clientY; }, { passive: true });
+  window.addEventListener(
+    "touchend",
+    (e) => {
+      if (isSwapping) return;
+      const deltaY = touchStartY - e.changedTouches[0].clientY;
+      const idx = pageOrder.indexOf(normalizePage(window.location.pathname));
+      if (deltaY > 50 && atBottom() && idx < pageOrder.length - 1) {
+        navigateInstant(pageOrder[idx + 1], "top");
+      } else if (deltaY < -50 && atTop() && idx > 0) {
+        navigateInstant(pageOrder[idx - 1], "bottom");
+      }
+    },
+    { passive: true }
+  );
 });
