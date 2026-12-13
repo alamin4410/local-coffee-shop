@@ -290,4 +290,59 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
+
+  // Scroll-to-next-page navigation: Home -> About -> Menu -> Gallery -> Contact
+  const pageOrder = ["index.html", "about.html", "menu.html", "gallery.html", "contact.html"];
+  const rawPath = window.location.pathname.split("/").pop() || "index.html";
+  const currentFile = rawPath.endsWith(".html") ? rawPath : `${rawPath}.html`;
+  const pageIdx = pageOrder.indexOf(currentFile);
+
+  if (pageIdx !== -1 && pageIdx < pageOrder.length - 1) {
+    const nextPage = pageOrder[pageIdx + 1];
+    let bottomScrollCount = 0;
+    let isNavigating = false;
+
+    const atBottom = () =>
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 5;
+
+    const goNext = () => {
+      if (isNavigating) return;
+      isNavigating = true;
+      window.location.href = nextPage;
+    };
+
+    window.addEventListener(
+      "wheel",
+      (e) => {
+        if (e.deltaY > 25 && atBottom()) {
+          bottomScrollCount += 1;
+          if (bottomScrollCount >= 2) {
+            goNext();
+          }
+        } else if (e.deltaY < 0) {
+          bottomScrollCount = 0;
+        }
+      },
+      { passive: true }
+    );
+
+    let touchStartY = 0;
+    window.addEventListener(
+      "touchstart",
+      (e) => {
+        touchStartY = e.touches[0].clientY;
+      },
+      { passive: true }
+    );
+    window.addEventListener(
+      "touchend",
+      (e) => {
+        const deltaY = touchStartY - e.changedTouches[0].clientY;
+        if (deltaY > 50 && atBottom()) {
+          goNext();
+        }
+      },
+      { passive: true }
+    );
+  }
 });
