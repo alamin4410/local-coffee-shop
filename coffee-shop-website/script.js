@@ -93,7 +93,6 @@ document.addEventListener("DOMContentLoaded", () => {
       {
         name: "নুসরাত জাহান",
         source: "Facebook",
-        avatar: "https://images.unsplash.com/photo-1718048170732-0ef8a77fce9e?w=200&auto=format&fit=crop&q=80",
         rating: 5,
         comment: "বন্ধুদের নিয়ে আড্ডা দেওয়ার জন্য দারুণ জায়গা। ওদের আইসড ল্যাটে আর চকলেট চিপ কুকি অসাধারণ।"
       },
@@ -107,7 +106,6 @@ document.addEventListener("DOMContentLoaded", () => {
       {
         name: "ফারহানা ইয়াসমিন",
         source: "Facebook",
-        avatar: "https://images.unsplash.com/photo-1654337505497-5da7e04f4b5e?w=200&auto=format&fit=crop&q=80",
         rating: 4,
         comment: "পরিচ্ছন্ন ইন্টেরিয়র আর দারুণ ক্যাপুচিনো। বিকেলে একটু সময় কাটানোর জন্য চমৎকার পরিবেশ।"
       },
@@ -121,7 +119,6 @@ document.addEventListener("DOMContentLoaded", () => {
       {
         name: "সাদিয়া আফরিন",
         source: "Facebook",
-        avatar: "https://images.unsplash.com/photo-1654729504239-8c2abeb26d96?w=200&auto=format&fit=crop&q=80",
         rating: 5,
         comment: "গরম দারুচিনি রোল আর তাজা কফির ঘ্রাণ—সব মিলিয়ে একদম ঘরোয়া ও আন্তরিক পরিবেশ।"
       }
