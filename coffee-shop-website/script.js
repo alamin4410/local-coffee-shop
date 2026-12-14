@@ -425,9 +425,17 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
+      oldMain.classList.add("is-fading");
+      await new Promise((r) => setTimeout(r, 150));
+
+      newMain.classList.add("is-fading");
       oldMain.replaceWith(newMain);
       document.title = doc.title;
       history.pushState({ file: targetFile }, "", targetFile);
+
+      requestAnimationFrame(() => {
+        newMain.classList.remove("is-fading");
+      });
 
       if (navLinks) {
         navLinks.querySelectorAll("a").forEach((a) => {
@@ -450,7 +458,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } finally {
       setTimeout(() => {
         isSwapping = false;
-      }, 350);
+      }, 600);
     }
   };
 
