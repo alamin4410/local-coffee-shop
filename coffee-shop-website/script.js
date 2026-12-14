@@ -79,9 +79,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Customer Reviews Carousel: 6 built-in Bengali reviews + approved API reviews
-  const reviewsList = document.getElementById("reviews-list");
-  if (reviewsList) {
+  const initReviewsCarousel = () => {
+    const reviewsList = document.getElementById("reviews-list");
+    if (!reviewsList || reviewsList.dataset.bound) return;
+    reviewsList.dataset.bound = "1";
     const defaultReviews = [
       {
         name: "তানভীর আহমেদ",
@@ -244,7 +245,9 @@ document.addEventListener("DOMContentLoaded", () => {
         });
       }
     }
-  }
+  };
+
+  initReviewsCarousel();
 
   const reviewForm = document.getElementById("review-form");
   if (reviewForm) {
@@ -312,6 +315,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   const initPageFeatures = () => {
+    initReviewsCarousel();
     // Re-initialize contact form, review form, and reviews carousel on newly swapped <main>
     const contactForm = document.getElementById("contact-form");
     if (contactForm && !contactForm.dataset.bound) {
