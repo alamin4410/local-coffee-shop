@@ -121,8 +121,9 @@ p {
   color: var(--white);
   text-decoration: none;
   font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 .nav-toggle {
@@ -940,6 +941,10 @@ p {
 @media (min-width: 768px) {
   h1 {
     font-size: 2.5rem;
+  }
+
+  .logo {
+    font-size: 1.55rem;
   }
 
   .section {
