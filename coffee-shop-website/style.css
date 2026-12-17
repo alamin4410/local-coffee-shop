@@ -347,6 +347,15 @@ p {
   padding: 1.75rem;
 }
 
+.about-grid .card h2 {
+  text-align: center;
+}
+
+.about-grid .card p {
+  text-align: justify;
+  margin-bottom: 0;
+}
+
 .team-grid {
   display: grid;
   grid-template-columns: 1fr;
