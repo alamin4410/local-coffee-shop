@@ -1067,6 +1067,10 @@ p {
   margin-bottom: 1rem;
 }
 
+.hero-content {
+  text-align: center;
+}
+
 .hero-enhanced h1 {
   font-size: clamp(2rem, 4vw, 3rem);
   line-height: 1.15;
@@ -1077,12 +1081,13 @@ p {
   font-size: 1.06rem;
   color: #4a433e;
   max-width: 54ch;
-  margin-bottom: 1.5rem;
+  margin: 0 auto 1.5rem;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.85rem;
   margin-bottom: 1.75rem;
 }
@@ -1102,6 +1107,7 @@ p {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 1.25rem 2rem;
   padding-top: 1.25rem;
   border-top: 1px solid rgba(139, 69, 19, 0.14);
