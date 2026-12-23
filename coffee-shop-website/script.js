@@ -137,13 +137,15 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     const updateCarousel = () => {
-      const firstCard = reviewsList.querySelector(".review-card");
-      if (!firstCard) return;
+      const cards = reviewsList.querySelectorAll(".review-card");
+      if (!cards.length) return;
       const visible = getVisibleCount();
       const maxIndex = Math.max(0, totalItems - visible);
       if (currentIndex > maxIndex) currentIndex = 0;
       if (currentIndex < 0) currentIndex = maxIndex;
-      const stepPx = firstCard.getBoundingClientRect().width + 16;
+      const stepPx = cards.length > 1
+        ? cards[1].offsetLeft - cards[0].offsetLeft
+        : cards[0].getBoundingClientRect().width;
       reviewsList.style.transform = `translateX(-${currentIndex * stepPx}px)`;
     };
 
@@ -227,6 +229,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.addEventListener("resize", updateCarousel);
 
+    // Touch swipe support on mobile
+    let revTouchStartX = 0;
+    reviewsList.addEventListener("touchstart", (e) => {
+      revTouchStartX = e.touches[0].clientX;
+    }, { passive: true });
+    reviewsList.addEventListener("touchend", (e) => {
+      const dx = revTouchStartX - e.changedTouches[0].clientX;
+      if (dx > 40) {
+        currentIndex += 1;
+        updateCarousel();
+      } else if (dx < -40) {
+        currentIndex -= 1;
+        updateCarousel();
+      }
+    }, { passive: true });
+
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!prefersReduced) {
       let timer = setInterval(() => {
@@ -247,7 +265,111 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
+  const initLandingEnhancements = () => {
+    const statusBadge = document.getElementById("open-status-badge");
+    const statusNote = document.getElementById("open-status-note");
+    const weekdayRow = document.getElementById("hours-weekday");
+    const weekendRow = document.getElementById("hours-weekend");
+    if (statusBadge) {
+      const now = new Date();
+      const day = now.getDay();
+      const hour = now.getHours() + now.getMinutes() / 60;
+      const isWeekend = day === 0 || day === 6;
+      const openHour = isWeekend ? 8 : 7;
+      const closeHour = isWeekend ? 21 : 20;
+      const isOpen = hour >= openHour && hour < closeHour;
+      statusBadge.textContent = isOpen ? "Open Now" : "Closed Now";
+      statusBadge.classList.toggle("is-open", isOpen);
+      statusBadge.classList.toggle("is-closed", !isOpen);
+      if (statusNote) {
+        statusNote.textContent = isOpen
+          ? `Open today until ${isWeekend ? "9:00 PM" : "8:00 PM"}`
+          : `Opens next at ${isWeekend ? "8:00 AM" : "7:00 AM"}`;
+      }
+      if (weekdayRow && weekendRow) {
+        weekdayRow.classList.toggle("is-today", !isWeekend);
+        weekendRow.classList.toggle("is-today", isWeekend);
+      }
+    }
+
+    const revealEls = document.querySelectorAll(".reveal");
+    if (revealEls.length) {
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.01, rootMargin: "0px 0px -40px 0px" }
+        );
+        revealEls.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight) {
+            el.classList.add("is-visible");
+          } else {
+            observer.observe(el);
+          }
+        });
+      } else {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+      }
+    }
+
+    const newsletterForm = document.getElementById("newsletter-form");
+    const newsletterFeedback = document.getElementById("newsletter-feedback");
+    if (newsletterForm && !newsletterForm.dataset.bound) {
+      newsletterForm.dataset.bound = "1";
+      newsletterForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const emailInput = document.getElementById("newsletter-email");
+        const email = emailInput ? emailInput.value.trim() : "";
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showFeedback(newsletterFeedback, "Please enter a valid email address.", true);
+          return;
+        }
+        showFeedback(newsletterFeedback, "Welcome to the Morning Club! Check your inbox soon.");
+        newsletterForm.reset();
+      });
+    }
+    const backToTop = document.getElementById("back-to-top");
+    if (backToTop && !backToTop.dataset.bound) {
+      backToTop.dataset.bound = "1";
+      backToTop.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+  };
+
+  const header = document.querySelector(".site-header");
+  let progressBar = document.getElementById("scroll-progress");
+  if (header && !progressBar) {
+    progressBar = document.createElement("div");
+    progressBar.id = "scroll-progress";
+    progressBar.className = "scroll-progress";
+    progressBar.setAttribute("aria-hidden", "true");
+    header.appendChild(progressBar);
+  }
+
+  const onScroll = () => {
+    const y = window.scrollY;
+    if (header) header.classList.toggle("is-scrolled", y > 16);
+    if (progressBar) {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (y / docHeight) * 100)) : 0;
+      progressBar.style.width = `${pct}%`;
+    }
+    const backToTop = document.getElementById("back-to-top");
+    if (backToTop) backToTop.hidden = y < 400;
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
   initReviewsCarousel();
+  initLandingEnhancements();
 
   const reviewForm = document.getElementById("review-form");
   if (reviewForm) {
@@ -316,6 +438,65 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const initPageFeatures = () => {
     initReviewsCarousel();
+
+    // Menu filter tabs (All | Drinks | Pastries)
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const menuSections = document.querySelectorAll(".menu-category[data-category]");
+    if (filterBtns.length && menuSections.length) {
+      filterBtns.forEach((btn) => {
+        if (btn.dataset.bound) return;
+        btn.dataset.bound = "1";
+        btn.addEventListener("click", () => {
+          const filter = btn.dataset.filter;
+          filterBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+          menuSections.forEach((sec) => {
+            sec.hidden = filter !== "all" && sec.dataset.category !== filter;
+          });
+        });
+      });
+    }
+
+    // Gallery lightbox preview
+    const galleryImgs = document.querySelectorAll(".gallery-item img");
+    if (galleryImgs.length) {
+      let lightbox = document.getElementById("gallery-lightbox");
+      if (!lightbox) {
+        lightbox = document.createElement("div");
+        lightbox.id = "gallery-lightbox";
+        lightbox.className = "lightbox";
+        lightbox.hidden = true;
+        lightbox.innerHTML = `
+          <div class="lightbox-content" role="dialog" aria-modal="true" aria-label="Image preview">
+            <button class="lightbox-close" type="button" aria-label="Close preview">&times;</button>
+            <img src="" alt="">
+            <div class="lightbox-caption"></div>
+          </div>`;
+        document.body.appendChild(lightbox);
+        lightbox.querySelector(".lightbox-close").addEventListener("click", () => {
+          lightbox.hidden = true;
+        });
+        lightbox.addEventListener("click", (e) => {
+          if (e.target === lightbox) lightbox.hidden = true;
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && !lightbox.hidden) lightbox.hidden = true;
+        });
+      }
+
+      galleryImgs.forEach((img) => {
+        if (img.dataset.bound) return;
+        img.dataset.bound = "1";
+        img.addEventListener("click", () => {
+          const lbImg = lightbox.querySelector("img");
+          const lbCap = lightbox.querySelector(".lightbox-caption");
+          lbImg.src = img.src;
+          lbImg.alt = img.alt;
+          lbCap.textContent = img.closest(".gallery-item")?.querySelector(".gallery-caption")?.textContent || "";
+          lightbox.hidden = false;
+        });
+      });
+    }
+    initLandingEnhancements();
     // Re-initialize contact form, review form, and reviews carousel on newly swapped <main>
     const contactForm = document.getElementById("contact-form");
     if (contactForm && !contactForm.dataset.bound) {
@@ -346,11 +527,6 @@ document.addEventListener("DOMContentLoaded", () => {
           if (!res.ok || !data.ok) throw new Error(data.error || "Could not send message.");
           showFeedback(feedback, data.message);
           contactForm.reset();
-          submitBtn.hidden = true;
-          setTimeout(() => {
-            feedback.hidden = true;
-            submitBtn.hidden = false;
-          }, 6000);
         } catch (err) {
           showFeedback(feedback, err.message || "Something went wrong. Please try again.", true);
         } finally {
@@ -389,11 +565,6 @@ document.addEventListener("DOMContentLoaded", () => {
           if (!res.ok || !data.ok) throw new Error(data.error || "Could not submit review.");
           showFeedback(feedback, data.message);
           reviewForm.reset();
-          submitBtn.hidden = true;
-          setTimeout(() => {
-            feedback.hidden = true;
-            submitBtn.hidden = false;
-          }, 6000);
         } catch (err) {
           showFeedback(feedback, err.message || "Something went wrong. Please try again.", true);
         } finally {
@@ -405,115 +576,96 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  let isSwapping = false;
-  const navigateInstant = async (targetFile, scrollPos = "top") => {
-    if (isSwapping) return;
-    isSwapping = true;
-    try {
-      let html = pageCache.get(targetFile);
-      if (!html) {
-        const res = await fetch(targetFile);
-        if (!res.ok) {
-          window.location.href = targetFile;
-          return;
-        }
-        html = await res.text();
-        pageCache.set(targetFile, html);
-      }
+  initPageFeatures();
 
-      const doc = new DOMParser().parseFromString(html, "text/html");
-      const newMain = doc.querySelector("main");
-      const oldMain = document.querySelector("main");
-      if (!newMain || !oldMain) {
-        window.location.href = targetFile;
-        return;
-      }
-
-      oldMain.classList.add("is-fading");
-      await new Promise((r) => setTimeout(r, 150));
-
-      newMain.classList.add("is-fading");
-      oldMain.replaceWith(newMain);
-      document.title = doc.title;
-      history.pushState({ file: targetFile }, "", targetFile);
-
-      requestAnimationFrame(() => {
-        newMain.classList.remove("is-fading");
-      });
-
-      if (navLinks) {
-        navLinks.querySelectorAll("a").forEach((a) => {
-          const href = normalizePage(a.getAttribute("href"));
-          if (href === targetFile) {
-            a.setAttribute("aria-current", "page");
-          } else {
-            a.removeAttribute("aria-current");
-          }
-        });
-      }
-
-      if (scrollPos === "bottom") {
-        window.scrollTo({ top: document.documentElement.scrollHeight - window.innerHeight, behavior: "instant" });
-      } else {
-        window.scrollTo({ top: 0, behavior: "instant" });
-      }
-
-      initPageFeatures();
-    } finally {
-      setTimeout(() => {
-        isSwapping = false;
-      }, 600);
-    }
+  // Smooth Scrollspy + Super-Fast Studio 2-Layer Curved Silk Transition + Coffee Hook
+  const sectionIds = ["home", "about", "menu", "gallery", "contact"];
+  const sectionMeta = {
+    home: { title: "Local Coffee Shop", hook: "Freshly Brewed for You" },
+    about: { title: "About Us", hook: "Crafted with Passion" },
+    menu: { title: "Our Menu", hook: "Fresh Coffee & Warm Bakes" },
+    gallery: { title: "Gallery", hook: "Moments Inside Our Cafe" },
+    contact: { title: "Contact Us", hook: "Visit Us in Faridpur" },
+    "find-us-map": { title: "Find Us", hook: "Thana Road, Faridpur" }
   };
+  const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+  if (sections.length && navLinks) {
+    let overlay = document.getElementById("studio-transition");
+    if (!overlay) {
+      overlay = document.createElement("div");
+      overlay.id = "studio-transition";
+      overlay.className = "studio-transition";
+      overlay.setAttribute("aria-hidden", "true");
+      overlay.innerHTML = `
+        <div class="studio-layer-back"></div>
+        <div class="studio-layer-front"></div>
+        <div class="studio-label-wrap">
+          <svg class="studio-cup" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+            <line x1="6" y1="2" x2="6" y2="4"/>
+            <line x1="10" y1="2" x2="10" y2="4"/>
+            <line x1="14" y1="2" x2="14" y2="4"/>
+          </svg>
+          <span class="studio-label"></span>
+          <span class="studio-hook"></span>
+        </div>
+      `;
+      document.body.appendChild(overlay);
+    }
 
-  if (navLinks) {
-    navLinks.querySelectorAll("a").forEach((a) => {
-      a.addEventListener("click", (e) => {
-        const href = a.getAttribute("href");
-        if (href && pageOrder.includes(normalizePage(href))) {
-          e.preventDefault();
-          navigateInstant(normalizePage(href), "top");
-        }
+    const labelEl = overlay.querySelector(".studio-label");
+    const hookEl = overlay.querySelector(".studio-hook");
+    let isTransitioning = false;
+
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener("click", (e) => {
+        const id = link.getAttribute("href").slice(1);
+        const target = document.getElementById(id);
+        if (!target || isTransitioning) return;
+        e.preventDefault();
+        isTransitioning = true;
+
+        const meta = sectionMeta[id] || { title: link.textContent.trim(), hook: "Local Coffee Shop" };
+        labelEl.textContent = meta.title;
+        hookEl.textContent = meta.hook;
+        overlay.classList.remove("is-active");
+        void overlay.offsetWidth;
+        overlay.classList.add("is-active");
+
+        setTimeout(() => {
+          const headerOffset = 76;
+          const targetTop = target.getBoundingClientRect().top + window.scrollY - headerOffset;
+          window.scrollTo({ top: Math.max(0, targetTop), behavior: "instant" });
+          history.pushState(null, "", `#${id}`);
+
+          target.classList.remove("studio-reveal");
+          void target.offsetWidth;
+          target.classList.add("studio-reveal");
+        }, 135);
+
+        setTimeout(() => {
+          overlay.classList.remove("is-active");
+          isTransitioning = false;
+        }, 330);
       });
     });
+
+    const updateScrollspy = () => {
+      let currentId = sections[0].id;
+      for (const sec of sections) {
+        if (sec.getBoundingClientRect().top <= 120) {
+          currentId = sec.id;
+        }
+      }
+      navLinks.querySelectorAll("a").forEach((a) => {
+        if (a.getAttribute("href") === `#${currentId}`) {
+          a.setAttribute("aria-current", "page");
+        } else {
+          a.removeAttribute("aria-current");
+        }
+      });
+    };
+    window.addEventListener("scroll", updateScrollspy, { passive: true });
   }
-
-  window.addEventListener("popstate", () => {
-    navigateInstant(normalizePage(window.location.pathname), "top");
-  });
-
-  const atBottom = () =>
-    window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 5;
-  const atTop = () => window.scrollY <= 5;
-
-  window.addEventListener(
-    "wheel",
-    (e) => {
-      if (isSwapping) return;
-      const idx = pageOrder.indexOf(normalizePage(window.location.pathname));
-      if (e.deltaY > 20 && atBottom() && idx < pageOrder.length - 1) {
-        navigateInstant(pageOrder[idx + 1], "top");
-      } else if (e.deltaY < -20 && atTop() && idx > 0) {
-        navigateInstant(pageOrder[idx - 1], "bottom");
-      }
-    },
-    { passive: true }
-  );
-
-  let touchStartY = 0;
-  window.addEventListener("touchstart", (e) => { touchStartY = e.touches[0].clientY; }, { passive: true });
-  window.addEventListener(
-    "touchend",
-    (e) => {
-      if (isSwapping) return;
-      const deltaY = touchStartY - e.changedTouches[0].clientY;
-      const idx = pageOrder.indexOf(normalizePage(window.location.pathname));
-      if (deltaY > 50 && atBottom() && idx < pageOrder.length - 1) {
-        navigateInstant(pageOrder[idx + 1], "top");
-      } else if (deltaY < -50 && atTop() && idx > 0) {
-        navigateInstant(pageOrder[idx - 1], "bottom");
-      }
-    },
-    { passive: true }
-  );
 });
