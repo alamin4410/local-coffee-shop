@@ -9,16 +9,13 @@
   <meta property="og:title" content="Menu | Local Coffee Shop">
   <meta property="og:description" content="Explore our fresh coffee drinks and homemade pastries.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%238B4513'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E%E2%98%95%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=31">
 </head>
 <body>
   <header class="site-header">
     <div class="container">
       <nav class="navbar" aria-label="Main navigation">
-        <a href="index.html" class="logo">Local Coffee Shop</a>
+        <a href="index.html" class="logo" data-site="brand_name">Local Coffee Shop</a>
         <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">&#9776;</button>
         <ul id="nav-links" class="nav-links">
           <li><a href="index.html">Home</a></li>
@@ -34,9 +31,16 @@
   <main class="section container">
     <h1 class="section-title">Our Menu</h1>
 
-    <section class="menu-category" aria-labelledby="drinks-heading">
-      <h2 id="drinks-heading">&#9749; Drinks</h2>
-      <div class="menu-grid">
+    <div id="menu-filters" class="menu-filters" role="group" aria-label="Filter menu by category">
+      <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter-btn" type="button" data-filter="drinks" aria-pressed="false">&#9749; Drinks</button>
+      <button class="filter-btn" type="button" data-filter="pastries" aria-pressed="false">&#129360; Pastries</button>
+    </div>
+
+    <div id="menu-categories-container">
+      <section class="menu-category" data-category="drinks" aria-labelledby="drinks-heading">
+        <h2 id="drinks-heading">&#9749; Drinks</h2>
+        <div id="menu-drinks-grid" class="menu-grid">
         <article class="menu-card">
           <div class="menu-card-header">
             <h3>Espresso</h3>
@@ -82,9 +86,9 @@
       </div>
     </section>
 
-    <section class="menu-category" aria-labelledby="pastries-heading">
+    <section class="menu-category" data-category="pastries" aria-labelledby="pastries-heading">
       <h2 id="pastries-heading">&#129360; Pastries</h2>
-      <div class="menu-grid">
+      <div id="menu-pastries-grid" class="menu-grid">
         <article class="menu-card">
           <div class="menu-card-header">
             <h3>Croissant</h3>
@@ -128,20 +132,21 @@
           <p>Fruity and sweet</p>
         </article>
       </div>
-    </section>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; 2026 Local Coffee Shop. All rights reserved.</p>
+      <p>&copy; 2026 <span data-site="brand_name">Local Coffee Shop</span>. All rights reserved.</p>
       <ul class="social-links">
-        <li><a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a></li>
-        <li><a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a></li>
-        <li><a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter">Twitter</a></li>
+        <li><a data-site-link="facebook_url" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a></li>
+        <li><a data-site-link="instagram_url" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a></li>
+        <li><a data-site-link="twitter_url" href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter">Twitter</a></li>
       </ul>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=20"></script>
 </body>
 </html>

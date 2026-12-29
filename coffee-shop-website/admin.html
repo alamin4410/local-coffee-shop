@@ -4,17 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Panel | Local Coffee Shop</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%238B4513'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E%E2%98%95%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=31">
 </head>
 <body>
   <header class="site-header">
     <div class="container">
       <nav class="navbar" aria-label="Admin navigation">
         <a href="index.html" class="logo">Local Coffee Shop — Admin</a>
-        <ul class="nav-links" style="visibility: visible; max-height: none;">
+        <ul class="nav-links admin-nav-links">
+          <li><span id="admin-user-badge" class="admin-user-pill" hidden></span></li>
           <li><a href="index.html">View Site</a></li>
           <li><button id="admin-logout" class="btn-outline" type="button" hidden>Logout</button></li>
         </ul>
@@ -29,153 +28,486 @@
       <h2>Admin Login</h2>
       <form id="admin-login-form">
         <div class="form-group">
-          <label for="admin-password">Admin Password</label>
-          <input id="admin-password" type="password" required placeholder="Enter admin password">
+          <label for="admin-username">Username</label>
+          <input id="admin-username" name="username" type="text" autocomplete="username" required value="owner" placeholder="owner, manager, or staff username">
         </div>
-        <button type="submit" class="btn">Login</button>
-        <div id="admin-login-error" class="form-feedback is-error" hidden></div>
+        <div class="form-group">
+          <label for="admin-password">Password</label>
+          <input id="admin-password" name="password" type="password" autocomplete="current-password" required placeholder="Enter password">
+        </div>
+        <button id="admin-login-btn" type="submit" class="btn">Login</button>
+        <div id="admin-login-error" class="form-feedback is-error" role="alert" hidden></div>
       </form>
     </section>
 
     <div id="admin-dashboard" hidden>
-      <section class="admin-section">
-        <h2>Customer Reviews (Moderation)</h2>
-        <div id="admin-reviews-list" class="admin-list"></div>
+      <div class="admin-stats" aria-label="Dashboard summary">
+        <button type="button" class="admin-stat-card" data-jump-tab="team" data-roles="owner,manager">
+          <span class="admin-stat-label">Team Members</span>
+          <strong id="team-count" class="admin-stat-value">0</strong>
+        </button>
+        <button type="button" class="admin-stat-card" data-jump-tab="menu" data-roles="owner,manager">
+          <span class="admin-stat-label">Menu Items</span>
+          <strong id="menu-count" class="admin-stat-value">0</strong>
+        </button>
+        <button type="button" class="admin-stat-card" data-jump-tab="content" data-roles="owner,manager">
+          <span class="admin-stat-label">Gallery Photos</span>
+          <strong id="gallery-count" class="admin-stat-value">0</strong>
+        </button>
+        <button type="button" class="admin-stat-card" data-jump-tab="reviews" data-roles="owner,manager,staff">
+          <span class="admin-stat-label">Customer Reviews</span>
+          <strong id="reviews-count" class="admin-stat-value">0</strong>
+        </button>
+        <button type="button" class="admin-stat-card" data-jump-tab="messages" data-roles="owner,manager,staff">
+          <span class="admin-stat-label">Contact Messages</span>
+          <strong id="messages-count" class="admin-stat-value">0</strong>
+        </button>
+        <button type="button" class="admin-stat-card" data-jump-tab="subscribers" data-roles="owner,manager,staff">
+          <span class="admin-stat-label">Morning Club</span>
+          <strong id="subscribers-count" class="admin-stat-value">0</strong>
+        </button>
+      </div>
+
+      <div class="admin-tabs" role="tablist" aria-label="Admin sections">
+        <button class="admin-tab is-active" type="button" role="tab" aria-selected="true" data-tab="settings" data-roles="owner,manager">Business &amp; Sections</button>
+        <button class="admin-tab" type="button" role="tab" aria-selected="false" data-tab="menu" data-roles="owner,manager">Menu &amp; Categories</button>
+        <button class="admin-tab" type="button" role="tab" aria-selected="false" data-tab="content" data-roles="owner,manager">Highlights &amp; Gallery</button>
+        <button class="admin-tab" type="button" role="tab" aria-selected="false" data-tab="team" data-roles="owner,manager">Team Members</button>
+        <button class="admin-tab" type="button" role="tab" aria-selected="false" data-tab="reviews" data-roles="owner,manager,staff">Reviews</button>
+        <button class="admin-tab" type="button" role="tab" aria-selected="false" data-tab="messages" data-roles="owner,manager,staff">Messages</button>
+        <button class="admin-tab" type="button" role="tab" aria-selected="false" data-tab="subscribers" data-roles="owner,manager,staff">Subscribers</button>
+        <button class="admin-tab" type="button" role="tab" aria-selected="false" data-tab="users" data-roles="owner">Staff &amp; Roles</button>
+        <button class="admin-tab" type="button" role="tab" aria-selected="false" data-tab="account" data-roles="owner,manager,staff">Account</button>
+      </div>
+
+      <div id="admin-action-error" class="form-feedback is-error" role="alert" hidden></div>
+      <div id="admin-action-success" class="form-feedback" role="status" aria-live="polite" hidden></div>
+
+      <!-- Tab 1: Business Info, Hero & Section Toggles -->
+      <section id="tab-settings" class="admin-panel" role="tabpanel" data-roles="owner,manager">
+        <form id="settings-form" class="admin-card">
+          <h2>Business, Hero &amp; Section Settings</h2>
+          <p class="admin-helper">Changes here immediately sync across the live website. Fields marked <span class="owner-only-note">(Owner Only)</span> are locked for Managers.</p>
+
+          <div class="form-row form-row-3">
+            <div class="form-group">
+              <label for="set-brand-name">Shop / Brand Name <span class="owner-only-note">(Owner Only)</span></label>
+              <input id="set-brand-name" name="brand_name" type="text" required maxlength="80" data-owner-only="1">
+            </div>
+            <div class="form-group">
+              <label for="set-currency">Currency Symbol <span class="owner-only-note">(Owner Only)</span></label>
+              <select id="set-currency" name="currency" required data-owner-only="1">
+                <option value="$">$ (USD)</option>
+                <option value="৳">৳ (BDT / Taka)</option>
+                <option value="€">€ (EUR)</option>
+                <option value="£">£ (GBP)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="set-phone">Phone Number</label>
+              <input id="set-phone" name="phone" type="text" maxlength="40" placeholder="e.g. +880 1700-000000">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="set-email">Contact Email</label>
+              <input id="set-email" name="email" type="email" maxlength="160" placeholder="e.g. hello@shop.com">
+            </div>
+            <div class="form-group">
+              <label for="set-address">Shop Address</label>
+              <input id="set-address" name="address" type="text" maxlength="200">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="set-map-query">Google Map Location Query</label>
+              <input id="set-map-query" name="map_query" type="text" maxlength="200">
+            </div>
+            <div class="form-group">
+              <label for="set-hours-summary">Short Hours (Contact Card)</label>
+              <input id="set-hours-summary" name="hours_summary" type="text" maxlength="120">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="set-weekday-hours">Monday – Friday Hours</label>
+              <input id="set-weekday-hours" name="weekday_hours" type="text" maxlength="60">
+            </div>
+            <div class="form-group">
+              <label for="set-weekend-hours">Saturday – Sunday Hours</label>
+              <input id="set-weekend-hours" name="weekend_hours" type="text" maxlength="60">
+            </div>
+          </div>
+
+          <div class="form-row form-row-3">
+            <div class="form-group">
+              <label for="set-facebook">Facebook URL (blank to hide)</label>
+              <input id="set-facebook" name="facebook_url" type="url" maxlength="300">
+            </div>
+            <div class="form-group">
+              <label for="set-instagram">Instagram URL (blank to hide)</label>
+              <input id="set-instagram" name="instagram_url" type="url" maxlength="300">
+            </div>
+            <div class="form-group">
+              <label for="set-twitter">Twitter / X URL (blank to hide)</label>
+              <input id="set-twitter" name="twitter_url" type="url" maxlength="300">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="set-story">Our Story</label>
+              <textarea id="set-story" name="story_text" rows="3" maxlength="1000"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="set-mission">Our Mission</label>
+              <textarea id="set-mission" name="mission_text" rows="3" maxlength="1000"></textarea>
+            </div>
+          </div>
+
+          <hr class="admin-divider">
+          <h3 class="admin-sub-heading">Hero Banner</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="set-hero-eyebrow">Hero Badge Text</label>
+              <input id="set-hero-eyebrow" name="hero_eyebrow" type="text" maxlength="80">
+            </div>
+            <div class="form-group">
+              <label for="set-hero-subtitle">Hero Subtitle</label>
+              <input id="set-hero-subtitle" name="hero_subtitle" type="text" maxlength="260">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="set-hero-file">Upload Hero Photo (auto-resized)</label>
+              <input id="set-hero-file" type="file" accept="image/jpeg,image/png,image/webp,image/*">
+            </div>
+            <div class="form-group">
+              <label for="set-hero-url">Or Hero Photo URL</label>
+              <input id="set-hero-url" name="hero_photo_url" type="text" maxlength="300">
+            </div>
+          </div>
+          <div class="form-group">
+            <img id="hero-preview-img" class="admin-thumb-preview" src="assets/hero-coffee.jpg" alt="Hero preview">
+            <div style="margin-top:0.5rem">
+              <button id="clear-hero-photo" type="button" class="btn-sm">Reset Default Photo</button>
+            </div>
+          </div>
+          <div class="form-row form-row-3">
+            <div class="form-group">
+              <label for="set-t1-title">Highlight 1 Title / Subtitle</label>
+              <input id="set-t1-title" name="hero_trust_1_title" type="text" maxlength="40" placeholder="Title">
+              <input id="set-t1-sub" name="hero_trust_1_sub" type="text" maxlength="60" placeholder="Subtitle" style="margin-top:0.35rem">
+            </div>
+            <div class="form-group">
+              <label for="set-t2-title">Highlight 2 Title / Subtitle</label>
+              <input id="set-t2-title" name="hero_trust_2_title" type="text" maxlength="40" placeholder="Title">
+              <input id="set-t2-sub" name="hero_trust_2_sub" type="text" maxlength="60" placeholder="Subtitle" style="margin-top:0.35rem">
+            </div>
+            <div class="form-group">
+              <label for="set-t3-title">Highlight 3 Title / Subtitle</label>
+              <input id="set-t3-title" name="hero_trust_3_title" type="text" maxlength="40" placeholder="Title">
+              <input id="set-t3-sub" name="hero_trust_3_sub" type="text" maxlength="60" placeholder="Subtitle" style="margin-top:0.35rem">
+            </div>
+          </div>
+
+          <div id="section-toggles-box">
+            <hr class="admin-divider">
+            <h3 class="admin-sub-heading">Homepage Sections Visibility <span class="owner-only-note">(Owner Only)</span></h3>
+            <div class="admin-toggles-grid">
+              <label class="admin-check-label"><input type="checkbox" name="show_highlights" data-owner-only="1"> Why Visit Us</label>
+              <label class="admin-check-label"><input type="checkbox" name="show_favorites" data-owner-only="1"> Customer Favorites</label>
+              <label class="admin-check-label"><input type="checkbox" name="show_hours" data-owner-only="1"> Operating Hours</label>
+              <label class="admin-check-label"><input type="checkbox" name="show_reviews" data-owner-only="1"> Customer Reviews</label>
+              <label class="admin-check-label"><input type="checkbox" name="show_about" data-owner-only="1"> About Us</label>
+              <label class="admin-check-label"><input type="checkbox" name="show_team" data-owner-only="1"> Team Members</label>
+              <label class="admin-check-label"><input type="checkbox" name="show_menu" data-owner-only="1"> Menu Section</label>
+              <label class="admin-check-label"><input type="checkbox" name="show_gallery" data-owner-only="1"> Gallery Section</label>
+              <label class="admin-check-label"><input type="checkbox" name="show_newsletter" data-owner-only="1"> Morning Club</label>
+            </div>
+          </div>
+
+          <div class="admin-form-footer">
+            <button id="save-settings-btn" type="submit" class="btn">Save Settings</button>
+            <a href="index.html" class="btn btn-outline">Preview Live Site</a>
+          </div>
+        </form>
       </section>
 
-      <section class="admin-section">
-        <h2>Contact Messages Inbox</h2>
-        <div id="admin-messages-list" class="admin-list"></div>
+      <!-- Tab 2: Menu & Categories -->
+      <section id="tab-menu" class="admin-panel" role="tabpanel" hidden data-roles="owner,manager">
+        <div class="admin-card">
+          <h2>Menu Categories</h2>
+          <p class="admin-helper">Create custom categories (e.g. Snacks, Cold Brew, Specials), rename, reorder, or delete empty categories.</p>
+          <form id="add-cat-form" class="form-row form-row-3">
+            <div class="form-group">
+              <label for="new-cat-name">Category Name</label>
+              <input id="new-cat-name" type="text" required maxlength="50" placeholder="e.g. Snacks">
+            </div>
+            <div class="form-group">
+              <label for="new-cat-icon">Icon / Emoji (optional)</label>
+              <input id="new-cat-icon" type="text" maxlength="16" placeholder="e.g. 🥪">
+            </div>
+            <div class="form-group" style="display:flex;align-items:flex-end">
+              <button id="add-cat-btn" type="submit" class="btn">Add Category</button>
+            </div>
+          </form>
+          <div id="admin-categories-list" class="admin-cat-row"></div>
+        </div>
+
+        <form id="add-menu-form" class="admin-card">
+          <h2>Add Menu Item</h2>
+          <div class="form-row form-row-3">
+            <div class="form-group">
+              <label for="new-menu-name">Item Name</label>
+              <input id="new-menu-name" name="name" type="text" required maxlength="80" placeholder="e.g. Caramel Latte">
+            </div>
+            <div class="form-group">
+              <label for="new-menu-category">Category</label>
+              <select id="new-menu-category" name="category" required></select>
+            </div>
+            <div class="form-group">
+              <label for="new-menu-price">Price</label>
+              <input id="new-menu-price" name="price" type="number" step="0.01" min="0" max="100000" required placeholder="e.g. 220">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="new-menu-desc">Short Description</label>
+              <input id="new-menu-desc" name="description" type="text" required maxlength="200">
+            </div>
+            <div class="form-group">
+              <label for="new-menu-badge">Favorite Badge (optional)</label>
+              <input id="new-menu-badge" name="badge" type="text" maxlength="30" placeholder="e.g. Bestseller, New">
+            </div>
+          </div>
+          <div class="admin-form-footer">
+            <label class="admin-check-label">
+              <input id="new-menu-fav" name="is_favorite" type="checkbox">
+              Show in Customer Favorites
+            </label>
+            <button id="add-menu-btn" type="submit" class="btn">Add Menu Item</button>
+          </div>
+        </form>
+
+        <section class="admin-section">
+          <h2>Current Menu Items</h2>
+          <div id="admin-menu-filters" class="menu-filters" role="group" aria-label="Filter admin menu"></div>
+          <div id="admin-menu-list" class="admin-team-grid"></div>
+        </section>
+      </section>
+
+      <!-- Tab 3: Highlights & Gallery -->
+      <section id="tab-content" class="admin-panel" role="tabpanel" hidden data-roles="owner,manager">
+        <form id="add-gallery-form" class="admin-card">
+          <h2>Add Gallery Photo</h2>
+          <div class="form-row form-row-3">
+            <div class="form-group">
+              <label for="new-gal-caption">Photo Caption</label>
+              <input id="new-gal-caption" type="text" required maxlength="80" placeholder="e.g. Iced Caramel Macchiato">
+            </div>
+            <div class="form-group">
+              <label for="new-gal-alt">Alt Text (optional)</label>
+              <input id="new-gal-alt" type="text" maxlength="160" placeholder="Describe the photo">
+            </div>
+            <div class="form-group">
+              <label for="new-gal-file">Upload Image</label>
+              <input id="new-gal-file" type="file" accept="image/jpeg,image/png,image/webp,image/*">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="new-gal-url">Or Photo URL (if not uploading)</label>
+              <input id="new-gal-url" type="text" maxlength="300" placeholder="assets/coffee-cup.jpg or https://...">
+            </div>
+            <div class="form-group">
+              <img id="new-gal-preview" class="admin-thumb-preview" alt="Gallery upload preview" hidden>
+            </div>
+          </div>
+          <button id="add-gal-btn" type="submit" class="btn">Add Gallery Photo</button>
+        </form>
+
+        <section class="admin-section">
+          <h2>Current Gallery Photos</h2>
+          <div id="admin-gallery-list" class="admin-team-grid"></div>
+        </section>
+
+        <form id="add-highlight-form" class="admin-card">
+          <h2>Add "Why Visit Us" Highlight Card</h2>
+          <div class="form-row form-row-3">
+            <div class="form-group">
+              <label for="new-hl-title">Card Title</label>
+              <input id="new-hl-title" type="text" required maxlength="80" placeholder="e.g. Free High-Speed Wi-Fi">
+            </div>
+            <div class="form-group">
+              <label for="new-hl-icon">Icon</label>
+              <select id="new-hl-icon">
+                <option value="coffee">Coffee Cup</option>
+                <option value="pastry">Pastry</option>
+                <option value="heart">Heart / Cozy</option>
+                <option value="star">Star / Specialty</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="new-hl-file">Upload Photo (optional)</label>
+              <input id="new-hl-file" type="file" accept="image/jpeg,image/png,image/webp,image/*">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="new-hl-desc">Description</label>
+              <input id="new-hl-desc" type="text" required maxlength="240">
+            </div>
+            <div class="form-group">
+              <label for="new-hl-url">Or Photo URL (optional)</label>
+              <input id="new-hl-url" type="text" maxlength="300" placeholder="assets/coffee-cup.jpg">
+            </div>
+          </div>
+          <button id="add-hl-btn" type="submit" class="btn">Add Highlight Card</button>
+        </form>
+
+        <section class="admin-section">
+          <h2>Current Highlight Cards</h2>
+          <div id="admin-highlights-list" class="admin-team-grid"></div>
+        </section>
+      </section>
+
+      <!-- Tab 4: Team Members -->
+      <section id="tab-team" class="admin-panel" role="tabpanel" hidden data-roles="owner,manager">
+        <form id="add-team-form" class="admin-card">
+          <h2>Add New Team Member</h2>
+          <div class="admin-team-composer">
+            <div class="admin-avatar-box">
+              <img id="new-team-preview" class="admin-avatar-preview" alt="New member preview" hidden>
+              <span id="new-team-initials" class="team-avatar-fallback" aria-hidden="true">?</span>
+            </div>
+            <div class="admin-team-fields">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="new-team-name">Member Name</label>
+                  <input id="new-team-name" name="name" type="text" required maxlength="80" placeholder="e.g. Rahim Uddin">
+                </div>
+                <div class="form-group">
+                  <label for="new-team-role">Role / Title</label>
+                  <input id="new-team-role" name="role" type="text" required maxlength="80" placeholder="e.g. Head Barista">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="new-team-file">Upload Photo (auto-cropped 320×320)</label>
+                  <input id="new-team-file" type="file" accept="image/jpeg,image/png,image/webp,image/*">
+                </div>
+                <div class="form-group">
+                  <label for="new-team-url">Or Photo URL (optional)</label>
+                  <input id="new-team-url" name="photo_url" type="text" maxlength="300" placeholder="assets/team-alamin.jpg">
+                </div>
+              </div>
+              <div class="admin-actions">
+                <button id="add-team-btn" type="submit" class="btn">Add Team Member</button>
+                <button id="clear-new-photo" type="button" class="btn-sm" hidden>Clear Photo</button>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <section class="admin-section">
+          <h2>Current Team Members</h2>
+          <div id="admin-team-list" class="admin-team-grid"></div>
+        </section>
+      </section>
+
+      <!-- Tab 5: Reviews -->
+      <section id="tab-reviews" class="admin-panel" role="tabpanel" hidden data-roles="owner,manager,staff">
+        <section class="admin-section">
+          <h2>Customer Reviews (Moderation)</h2>
+          <div id="admin-reviews-list" class="admin-list"></div>
+        </section>
+      </section>
+
+      <!-- Tab 6: Messages -->
+      <section id="tab-messages" class="admin-panel" role="tabpanel" hidden data-roles="owner,manager,staff">
+        <section class="admin-section">
+          <h2>Contact Messages Inbox</h2>
+          <div id="admin-messages-list" class="admin-list"></div>
+        </section>
+      </section>
+
+      <!-- Tab 7: Subscribers -->
+      <section id="tab-subscribers" class="admin-panel" role="tabpanel" hidden data-roles="owner,manager,staff">
+        <section class="admin-section">
+          <h2>Morning Club Subscribers</h2>
+          <div id="admin-subscribers-list" class="admin-list"></div>
+        </section>
+      </section>
+
+      <!-- Tab 8: Staff & Roles (Owner Only) -->
+      <section id="tab-users" class="admin-panel" role="tabpanel" hidden data-roles="owner">
+        <form id="add-user-form" class="admin-card">
+          <h2>Add Manager or Staff Account</h2>
+          <p class="admin-helper"><strong>Manager:</strong> Menu, Categories, Gallery, Highlights, Hours, Team (no delete), Reviews, Messages. <strong>Staff:</strong> Moderate Reviews &amp; Mark Messages Read only.</p>
+          <div class="form-row form-row-3">
+            <div class="form-group">
+              <label for="new-user-username">Username</label>
+              <input id="new-user-username" type="text" required minlength="3" maxlength="32" placeholder="e.g. manager1">
+            </div>
+            <div class="form-group">
+              <label for="new-user-name">Display Name</label>
+              <input id="new-user-name" type="text" required maxlength="80" placeholder="e.g. Karim Ahmed">
+            </div>
+            <div class="form-group">
+              <label for="new-user-role">Role</label>
+              <select id="new-user-role">
+                <option value="manager">Manager</option>
+                <option value="staff">Staff</option>
+                <option value="owner">Owner</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="new-user-pw">Initial Password (min 6 chars)</label>
+              <input id="new-user-pw" type="password" autocomplete="new-password" required minlength="6" maxlength="100">
+            </div>
+            <div class="form-group" style="display:flex;align-items:flex-end">
+              <button id="add-user-btn" type="submit" class="btn">Create Account</button>
+            </div>
+          </div>
+        </form>
+
+        <section class="admin-section">
+          <h2>Admin &amp; Staff Accounts</h2>
+          <div id="admin-users-list" class="admin-team-grid"></div>
+        </section>
+
+        <section class="admin-section">
+          <h2>Recent Activity Audit Log</h2>
+          <div id="admin-audit-list" class="admin-audit-list"></div>
+        </section>
+      </section>
+
+      <!-- Tab 9: Account (Self-service password change) -->
+      <section id="tab-account" class="admin-panel" role="tabpanel" hidden data-roles="owner,manager,staff">
+        <form id="change-pw-form" class="admin-card">
+          <h2>Change My Password</h2>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cur-pw">Current Password</label>
+              <input id="cur-pw" type="password" autocomplete="current-password" required>
+            </div>
+            <div class="form-group">
+              <label for="next-pw">New Password (min 6 chars)</label>
+              <input id="next-pw" type="password" autocomplete="new-password" required minlength="6" maxlength="100">
+            </div>
+          </div>
+          <button id="change-pw-btn" type="submit" class="btn">Update Password</button>
+        </form>
       </section>
     </div>
   </main>
 
-  <script>
-    const loginCard = document.getElementById("admin-login-card");
-    const dashboard = document.getElementById("admin-dashboard");
-    const loginForm = document.getElementById("admin-login-form");
-    const loginError = document.getElementById("admin-login-error");
-    const logoutBtn = document.getElementById("admin-logout");
-
-    let adminToken = sessionStorage.getItem("adminToken") || "";
-
-    const api = (path, options = {}) =>
-      fetch(path, {
-        ...options,
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${adminToken}`,
-          ...(options.headers || {})
-        }
-      });
-
-    const escapeText = (str) => {
-      const div = document.createElement("div");
-      div.textContent = str;
-      return div.innerHTML;
-    };
-
-    async function loadDashboard() {
-      const [msgRes, revRes] = await Promise.all([
-        api("/api/admin/messages"),
-        api("/api/admin/reviews")
-      ]);
-
-      if (msgRes.status === 401 || revRes.status === 401) {
-        sessionStorage.removeItem("adminToken");
-        adminToken = "";
-        loginCard.hidden = false;
-        dashboard.hidden = true;
-        logoutBtn.hidden = true;
-        return false;
-      }
-
-      const { messages } = await msgRes.json();
-      const { reviews } = await revRes.json();
-
-      loginCard.hidden = true;
-      dashboard.hidden = false;
-      logoutBtn.hidden = false;
-
-      const revContainer = document.getElementById("admin-reviews-list");
-      revContainer.innerHTML = reviews.length
-        ? reviews.map((r) => `
-          <div class="admin-item">
-            <div class="admin-item-head">
-              <strong>${escapeText(r.name)}</strong> (${r.rating} ★)
-              <span class="badge ${r.status === "approved" ? "badge-ok" : "badge-pending"}">${r.status}</span>
-            </div>
-            <p>${escapeText(r.comment)}</p>
-            <div class="admin-actions">
-              <button class="btn-sm" onclick="toggleReview(${r.id}, '${r.status === "approved" ? "pending" : "approved"}')">
-                ${r.status === "approved" ? "Unpublish" : "Approve & Publish"}
-              </button>
-              <button class="btn-sm btn-danger" onclick="deleteReview(${r.id})">Delete</button>
-            </div>
-          </div>
-        `).join("")
-        : "<p>No reviews yet.</p>";
-
-      const msgContainer = document.getElementById("admin-messages-list");
-      msgContainer.innerHTML = messages.length
-        ? messages.map((m) => `
-          <div class="admin-item">
-            <div class="admin-item-head">
-              <strong>${escapeText(m.name)}</strong> (${escapeText(m.email)})
-              <span class="badge ${m.is_read ? "badge-ok" : "badge-pending"}">${m.is_read ? "Read" : "Unread"}</span>
-            </div>
-            <p><strong>Subject:</strong> ${escapeText(m.subject)}</p>
-            <p>${escapeText(m.message)}</p>
-            <div class="admin-actions">
-              <button class="btn-sm" onclick="toggleMessage(${m.id}, ${m.is_read ? 0 : 1})">
-                ${m.is_read ? "Mark Unread" : "Mark Read"}
-              </button>
-              <button class="btn-sm btn-danger" onclick="deleteMessage(${m.id})">Delete</button>
-            </div>
-          </div>
-        `).join("")
-        : "<p>No messages yet.</p>";
-
-      return true;
-    }
-
-    window.toggleReview = async (id, status) => {
-      await api(`/api/admin/reviews/${id}`, { method: "PATCH", body: JSON.stringify({ status }) });
-      loadDashboard();
-    };
-    window.deleteReview = async (id) => {
-      await api(`/api/admin/reviews/${id}`, { method: "DELETE" });
-      loadDashboard();
-    };
-    window.toggleMessage = async (id, is_read) => {
-      await api(`/api/admin/messages/${id}`, { method: "PATCH", body: JSON.stringify({ is_read }) });
-      loadDashboard();
-    };
-    window.deleteMessage = async (id) => {
-      await api(`/api/admin/messages/${id}`, { method: "DELETE" });
-      loadDashboard();
-    };
-
-    loginForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      loginError.hidden = true;
-      adminToken = document.getElementById("admin-password").value;
-      const ok = await loadDashboard();
-      if (ok) {
-        sessionStorage.setItem("adminToken", adminToken);
-      } else {
-        loginError.textContent = "Invalid password. Please try again.";
-        loginError.hidden = false;
-      }
-    });
-
-    logoutBtn.addEventListener("click", () => {
-      sessionStorage.removeItem("adminToken");
-      adminToken = "";
-      location.reload();
-    });
-
-    if (adminToken) loadDashboard();
-  </script>
+  <script src="admin.js?v=3"></script>
 </body>
 </html>

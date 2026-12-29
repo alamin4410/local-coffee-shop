@@ -9,16 +9,13 @@
   <meta property="og:title" content="About Us | Local Coffee Shop">
   <meta property="og:description" content="Learn about Local Coffee Shop, our story, our mission, and our team.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%238B4513'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E%E2%98%95%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=31">
 </head>
 <body>
   <header class="site-header">
     <div class="container">
       <nav class="navbar" aria-label="Main navigation">
-        <a href="index.html" class="logo">Local Coffee Shop</a>
+        <a href="index.html" class="logo" data-site="brand_name">Local Coffee Shop</a>
         <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">&#9776;</button>
         <ul id="nav-links" class="nav-links">
           <li><a href="index.html">Home</a></li>
@@ -32,55 +29,37 @@
   </header>
 
   <main class="section container">
-    <h1 class="section-title">About Local Coffee Shop</h1>
+    <h1 class="section-title">About <span data-site="brand_name">Local Coffee Shop</span></h1>
 
     <div class="about-grid">
       <section class="card" aria-labelledby="story-heading">
         <h2 id="story-heading">Our Story</h2>
-        <p>Local Coffee Shop is a cozy neighborhood cafe and bakery. We serve freshly brewed coffee and warm homemade pastries every day in a calm, friendly setting.</p>
+        <p data-site="story_text">A cozy neighborhood cafe and bakery serving freshly brewed coffee and warm homemade pastries every day.</p>
       </section>
 
       <section class="card" aria-labelledby="mission-heading">
         <h2 id="mission-heading">Our Mission</h2>
-        <p>Our goal is simple: use quality ingredients, bake fresh every morning, and create a welcoming place where friends, families, and neighbors feel at home.</p>
+        <p data-site="mission_text">Use quality ingredients, bake fresh every morning, and create a welcoming place where friends, families, and neighbors feel at home.</p>
       </section>
     </div>
 
-    <section aria-labelledby="team-heading">
+    <section id="team-section" aria-labelledby="team-heading">
       <h2 id="team-heading" class="section-title">Team Members</h2>
-      <div class="team-grid">
-        <article class="team-card">
-          <img class="team-avatar" src="assets/team-alamin.jpg" alt="Al Amin, Manager" width="150" height="150" loading="lazy">
-          <h3>Al Amin</h3>
-          <p class="team-role">Manager</p>
-        </article>
-
-        <article class="team-card">
-          <img class="team-avatar" src="assets/team-mahmud.jpg" alt="Mahmud Hasan, Master Baker" width="150" height="150" loading="lazy">
-          <h3>Mahmud Hasan</h3>
-          <p class="team-role">Master Baker</p>
-        </article>
-
-        <article class="team-card">
-          <img class="team-avatar" src="assets/team-irfat.jpg" alt="Irfat Hossain Akib, Head Barista" width="150" height="150" loading="lazy">
-          <h3>Irfat Hossain Akib</h3>
-          <p class="team-role">Head Barista</p>
-        </article>
-      </div>
+      <div id="team-grid" class="team-grid"></div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; 2026 Local Coffee Shop. All rights reserved.</p>
+      <p>&copy; 2026 <span data-site="brand_name">Local Coffee Shop</span>. All rights reserved.</p>
       <ul class="social-links">
-        <li><a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a></li>
-        <li><a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a></li>
-        <li><a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter">Twitter</a></li>
+        <li><a data-site-link="facebook_url" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a></li>
+        <li><a data-site-link="instagram_url" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a></li>
+        <li><a data-site-link="twitter_url" href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter">Twitter</a></li>
       </ul>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=20"></script>
 </body>
 </html>

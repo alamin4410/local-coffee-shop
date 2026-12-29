@@ -9,16 +9,13 @@
   <meta property="og:title" content="Gallery | Local Coffee Shop">
   <meta property="og:description" content="Browse photos of our coffee, pastries, and cozy cafe interior.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%238B4513'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E%E2%98%95%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=31">
 </head>
 <body>
   <header class="site-header">
     <div class="container">
       <nav class="navbar" aria-label="Main navigation">
-        <a href="index.html" class="logo">Local Coffee Shop</a>
+        <a href="index.html" class="logo" data-site="brand_name">Local Coffee Shop</a>
         <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">&#9776;</button>
         <ul id="nav-links" class="nav-links">
           <li><a href="index.html">Home</a></li>
@@ -33,29 +30,29 @@
 
   <main class="section container">
     <h1 class="section-title">Gallery</h1>
-    <div class="gallery-grid">
+    <div id="gallery-grid" class="gallery-grid">
       <figure class="gallery-item">
-        <img src="https://images.unsplash.com/photo-1760175445000-0e01e193d1cd?w=1600&auto=format&fit=crop&q=85" alt="Warm ceramic coffee cup on a sunlit wooden cafe table" width="800" height="800">
+        <img src="assets/coffee-cup.jpg" alt="Warm ceramic coffee cup on a sunlit wooden cafe table" width="800" height="800">
         <figcaption class="gallery-caption">Coffee Cup</figcaption>
       </figure>
       <figure class="gallery-item">
-        <img src="https://images.unsplash.com/photo-1469631423273-6995642a6a40?w=1600&auto=format&fit=crop&q=85" alt="Specialty coffee shop bar counter with espresso machine and pendant lights" width="800" height="800">
+        <img src="assets/coffee-shop-bar.jpg" alt="Specialty coffee shop bar counter with espresso machine and pendant lights" width="800" height="800">
         <figcaption class="gallery-caption">Coffee Shop</figcaption>
       </figure>
       <figure class="gallery-item">
-        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=1600&auto=format&fit=crop&q=85" alt="Freshly baked golden croissants and pastries" width="800" height="800">
+        <img src="assets/pastries.jpg" alt="Freshly baked golden croissants and pastries" width="800" height="800">
         <figcaption class="gallery-caption">Pastries</figcaption>
       </figure>
       <figure class="gallery-item">
-        <img src="https://images.unsplash.com/photo-1607681034540-2c46cc71896d?w=1600&auto=format&fit=crop&q=85" alt="Freshly roasted coffee beans pouring into a cooling tray" width="800" height="800" loading="lazy">
+        <img src="assets/coffee-beans.jpg" alt="Freshly roasted coffee beans pouring into a cooling tray" width="800" height="800" loading="lazy">
         <figcaption class="gallery-caption">Coffee Beans</figcaption>
       </figure>
       <figure class="gallery-item">
-        <img src="https://images.unsplash.com/photo-1544031064-9de80864ade5?w=1600&auto=format&fit=crop&q=85" alt="Cozy warm-lit coffee shop interior with wooden tables and chairs" width="800" height="800" loading="lazy">
+        <img src="assets/cafe-interior.jpg" alt="Cozy warm-lit coffee shop interior with wooden tables and chairs" width="800" height="800" loading="lazy">
         <figcaption class="gallery-caption">Coffee Shop Interior</figcaption>
       </figure>
       <figure class="gallery-item">
-        <img src="https://images.unsplash.com/photo-1563311977-d285756282dc?w=1600&auto=format&fit=crop&q=85" alt="Close-up of rosetta latte art being poured into a ceramic cup" width="800" height="800" loading="lazy">
+        <img src="assets/latte-art.jpg" alt="Close-up of rosetta latte art being poured into a ceramic cup" width="800" height="800" loading="lazy">
         <figcaption class="gallery-caption">Latte Art</figcaption>
       </figure>
     </div>
@@ -63,15 +60,15 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; 2026 Local Coffee Shop. All rights reserved.</p>
+      <p>&copy; 2026 <span data-site="brand_name">Local Coffee Shop</span>. All rights reserved.</p>
       <ul class="social-links">
-        <li><a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a></li>
-        <li><a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a></li>
-        <li><a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter">Twitter</a></li>
+        <li><a data-site-link="facebook_url" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a></li>
+        <li><a data-site-link="instagram_url" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a></li>
+        <li><a data-site-link="twitter_url" href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter">Twitter</a></li>
       </ul>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=20"></script>
 </body>
 </html>

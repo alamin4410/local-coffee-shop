@@ -9,13 +9,13 @@
   <meta property="og:title" content="Local Coffee Shop | Fresh Coffee &amp; Homemade Pastries">
   <meta property="og:description" content="Enjoy fresh coffee, homemade pastries, and a cozy atmosphere at Local Coffee Shop.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%238B4513'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E%E2%98%95%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="stylesheet" href="style.css?v=31">
 </head>
 <body>
   <header class="site-header">
     <div class="container">
       <nav class="navbar" aria-label="Main navigation">
-        <a href="index.html" class="logo">Local Coffee Shop</a>
+        <a href="index.html" class="logo" data-site="brand_name">Local Coffee Shop</a>
         <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">&#9776;</button>
         <ul id="nav-links" class="nav-links">
           <li><a href="#home" aria-current="page">Home</a></li>
@@ -31,28 +31,29 @@
   <main>
     <section id="home" class="hero-section">
       <div class="container">
-        <div class="hero hero-enhanced">
+        <div class="hero-enhanced">
           <div class="hero-content">
-            <span class="hero-eyebrow">Fresh Coffee Every Day</span>
+            <span class="hero-eyebrow" data-site="hero_eyebrow">Fresh Coffee Every Day</span>
             <h1 class="hero-title">
               <span>Welcome</span>
               <span class="hero-to">To</span>
-              <span class="hero-brand">Local Coffee Shop</span>
+              <span class="hero-brand" data-site="brand_name">Local Coffee Shop</span>
             </h1>
-            <p class="hero-subtitle">Enjoy fresh coffee, warm pastries, and a cozy place to relax with friends.</p>
+            <p class="hero-subtitle" data-site="hero_subtitle">Enjoy fresh coffee, warm pastries, and a cozy place to relax with friends.</p>
             <div class="hero-actions">
               <a href="#menu" class="btn btn-primary">View Menu</a>
               <a href="#contact" class="btn btn-outline">Visit &amp; Hours</a>
             </div>
             <ul class="hero-trust" aria-label="Shop highlights">
-              <li><strong>Fresh Coffee</strong> Quality Beans</li>
-              <li><strong>Fresh Bakery</strong> Made Daily</li>
-              <li><strong>Free Wi-Fi</strong> Relax &amp; Enjoy</li>
+              <li><strong data-site="hero_trust_1_title">Fresh Coffee</strong> <span data-site="hero_trust_1_sub">Quality Beans</span></li>
+              <li><strong data-site="hero_trust_2_title">Fresh Bakery</strong> <span data-site="hero_trust_2_sub">Made Daily</span></li>
+              <li><strong data-site="hero_trust_3_title">Free Wi-Fi</strong> <span data-site="hero_trust_3_sub">Relax &amp; Enjoy</span></li>
             </ul>
           </div>
           <div class="hero-visual">
             <img
-              src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&auto=format&fit=crop&q=80"
+              id="hero-photo"
+              src="assets/hero-coffee.jpg"
               alt="Freshly poured latte art in a warm ceramic cup at Local Coffee Shop"
               width="900"
               height="680"
@@ -64,15 +65,15 @@
       </div>
     </section>
 
-    <section class="section container" aria-labelledby="highlights-heading">
+    <section id="highlights-section" class="section container" aria-labelledby="highlights-heading">
       <div class="section-header">
         <span class="section-kicker">Our Specialty</span>
         <h2 id="highlights-heading" class="section-title">Why Visit Us</h2>
       </div>
-      <div class="cards-grid">
+      <div id="highlights-grid" class="cards-grid">
         <article class="card feature-card">
           <div class="feature-media">
-            <img class="feature-photo" src="https://images.unsplash.com/photo-1760175445000-0e01e193d1cd?w=800&auto=format&fit=crop&q=80" alt="Warm ceramic coffee cup on a wooden cafe table" width="800" height="400" loading="lazy" decoding="async">
+            <img class="feature-photo" src="assets/coffee-cup.jpg" alt="Warm ceramic coffee cup on a wooden cafe table" width="800" height="400" loading="lazy" decoding="async">
             <span class="feature-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8B4513" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
@@ -90,7 +91,7 @@
         </article>
         <article class="card feature-card">
           <div class="feature-media">
-            <img class="feature-photo" src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800&auto=format&fit=crop&q=80" alt="Freshly baked golden croissants and pastries" width="800" height="400" loading="lazy" decoding="async">
+            <img class="feature-photo" src="assets/pastries.jpg" alt="Freshly baked golden croissants and pastries" width="800" height="400" loading="lazy" decoding="async">
             <span class="feature-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8B4513" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M4.6 13.11 10.9 6.8a2 2 0 0 1 2.83 0l3.47 3.47a2 2 0 0 1 0 2.83l-6.3 6.3a2 2 0 0 1-2.83 0L4.6 15.94a2 2 0 0 1 0-2.83Z"/>
@@ -107,7 +108,7 @@
         </article>
         <article class="card feature-card">
           <div class="feature-media">
-            <img class="feature-photo" src="https://images.unsplash.com/photo-1544031064-9de80864ade5?w=800&auto=format&fit=crop&q=80" alt="Cozy warm-lit coffee shop interior with wooden tables" width="800" height="400" loading="lazy" decoding="async">
+            <img class="feature-photo" src="assets/cafe-interior.jpg" alt="Cozy warm-lit coffee shop interior with wooden tables" width="800" height="400" loading="lazy" decoding="async">
             <span class="feature-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8B4513" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
@@ -122,12 +123,12 @@
       </div>
     </section>
 
-    <section class="section container" aria-labelledby="favorites-heading">
+    <section id="favorites-section" class="section container" aria-labelledby="favorites-heading">
       <div class="section-header">
         <span class="section-kicker">Popular Items</span>
         <h2 id="favorites-heading" class="section-title">Customer Favorites</h2>
       </div>
-      <div class="favorites-grid">
+      <div id="favorites-grid" class="favorites-grid">
         <article class="card favorite-card">
           <div class="favorite-top">
             <span class="favorite-tag">Bestseller</span>
@@ -166,7 +167,7 @@
       </div>
     </section>
 
-    <section class="section container" aria-labelledby="hours-heading">
+    <section id="hours-section" class="section container" aria-labelledby="hours-heading">
       <div class="hours-card hours-card-enhanced">
         <div class="hours-info">
           <div class="hours-title-row">
@@ -175,13 +176,13 @@
           </div>
           <p id="open-status-note" class="hours-subnote">Daily cafe &amp; bakery schedule</p>
           <ul class="hours-list">
-            <li id="hours-weekday"><span>Monday – Friday</span><strong>7:00 AM – 8:00 PM</strong></li>
-            <li id="hours-weekend"><span>Saturday – Sunday</span><strong>8:00 AM – 9:00 PM</strong></li>
+            <li id="hours-weekday"><span>Monday – Friday</span><strong data-site="weekday_hours">7:00 AM – 8:00 PM</strong></li>
+            <li id="hours-weekend"><span>Saturday – Sunday</span><strong data-site="weekend_hours">8:00 AM – 9:00 PM</strong></li>
           </ul>
         </div>
         <div class="hours-location">
           <h3>Visit Our Cafe</h3>
-          <p>Thana Road, Faridpur Sadar, Faridpur</p>
+          <p data-site="address">Local Coffee Shop</p>
           <p class="hours-perks">Free Wi-Fi &bull; Outdoor Patio &bull; Fresh Bakes</p>
           <div class="hours-actions">
             <a href="#find-us-map" class="btn btn-primary">Get Directions</a>
@@ -191,12 +192,12 @@
       </div>
     </section>
 
-    <section class="section container" aria-labelledby="reviews-heading">
+    <section id="reviews-section" class="section container" aria-labelledby="reviews-heading">
       <div class="section-header">
         <span class="section-kicker">Guest Feedback</span>
         <h2 id="reviews-heading" class="section-title">Customer Reviews</h2>
       </div>
-      <div class="reviews-carousel">
+      <div class="reviews-carousel" role="region" aria-roledescription="carousel" aria-label="Customer Reviews">
         <div class="reviews-viewport">
           <div id="reviews-list" class="reviews-track"></div>
         </div>
@@ -208,79 +209,67 @@
     </section>
 
     <section id="about" class="section container" aria-labelledby="about-heading">
-      <h2 id="about-heading" class="section-title">About Local Coffee Shop</h2>
+      <h2 id="about-heading" class="section-title">About <span data-site="brand_name">Local Coffee Shop</span></h2>
       <div class="about-grid">
         <article class="card" aria-labelledby="story-heading">
           <h3 id="story-heading">Our Story</h3>
-          <p>Local Coffee Shop is a cozy neighborhood cafe and bakery. We serve freshly brewed coffee and warm homemade pastries every day in a calm, friendly setting.</p>
+          <p data-site="story_text">A cozy neighborhood cafe and bakery serving freshly brewed coffee and warm homemade pastries every day.</p>
         </article>
         <article class="card" aria-labelledby="mission-heading">
           <h3 id="mission-heading">Our Mission</h3>
-          <p>Our goal is simple: use quality ingredients, bake fresh every morning, and create a welcoming place where friends, families, and neighbors feel at home.</p>
+          <p data-site="mission_text">Use quality ingredients, bake fresh every morning, and create a welcoming place where friends, families, and neighbors feel at home.</p>
         </article>
       </div>
 
-      <h3 class="section-title" style="margin-top: 2rem;">Team Members</h3>
-      <div class="team-grid">
-        <article class="team-card">
-          <img class="team-avatar" src="assets/team-alamin.jpg" alt="Al Amin, Manager" width="150" height="150" loading="lazy">
-          <h3>Al Amin</h3>
-          <p class="team-role">Manager</p>
-        </article>
-        <article class="team-card">
-          <img class="team-avatar" src="assets/team-mahmud.jpg" alt="Mahmud Hasan, Master Baker" width="150" height="150" loading="lazy">
-          <h3>Mahmud Hasan</h3>
-          <p class="team-role">Master Baker</p>
-        </article>
-        <article class="team-card">
-          <img class="team-avatar" src="assets/team-irfat.jpg" alt="Irfat Hossain Akib, Head Barista" width="150" height="150" loading="lazy">
-          <h3>Irfat Hossain Akib</h3>
-          <p class="team-role">Head Barista</p>
-        </article>
+      <div id="team-section">
+        <h3 class="section-title team-heading">Team Members</h3>
+        <div id="team-grid" class="team-grid"></div>
       </div>
     </section>
 
     <section id="menu" class="section container" aria-labelledby="menu-heading">
       <h2 id="menu-heading" class="section-title">Our Menu</h2>
-      <div class="menu-filters" role="tablist" aria-label="Filter menu by category">
-        <button class="filter-btn is-active" type="button" data-filter="all">All</button>
-        <button class="filter-btn" type="button" data-filter="drinks">&#9749; Drinks</button>
-        <button class="filter-btn" type="button" data-filter="pastries">&#129360; Pastries</button>
+      <div id="menu-filters" class="menu-filters" role="group" aria-label="Filter menu by category">
+        <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" type="button" data-filter="drinks" aria-pressed="false">&#9749; Drinks</button>
+        <button class="filter-btn" type="button" data-filter="pastries" aria-pressed="false">&#129360; Pastries</button>
       </div>
-      <div class="menu-category" data-category="drinks" aria-labelledby="drinks-heading">
-        <h3 id="drinks-heading" style="text-align:center; margin-bottom:1.25rem;">&#9749; Drinks</h3>
-        <div class="menu-grid">
-          <article class="menu-card"><div class="menu-card-header"><h3>Espresso</h3><span class="menu-price">$3.50</span></div><p>Rich and bold</p></article>
-          <article class="menu-card"><div class="menu-card-header"><h3>Latte</h3><span class="menu-price">$4.50</span></div><p>Smooth with steamed milk</p></article>
-          <article class="menu-card"><div class="menu-card-header"><h3>Cappuccino</h3><span class="menu-price">$4.00</span></div><p>Perfect foam balance</p></article>
-          <article class="menu-card"><div class="menu-card-header"><h3>Hot Chocolate</h3><span class="menu-price">$4.00</span></div><p>Rich and creamy</p></article>
-          <article class="menu-card"><div class="menu-card-header"><h3>Iced Coffee</h3><span class="menu-price">$3.50</span></div><p>Refreshing cold brew</p></article>
-          <article class="menu-card"><div class="menu-card-header"><h3>Chai Latte</h3><span class="menu-price">$4.50</span></div><p>Spiced tea blend</p></article>
+      <div id="menu-categories-container">
+        <div class="menu-category" data-category="drinks" aria-labelledby="drinks-heading">
+          <h3 id="drinks-heading" style="text-align:center; margin-bottom:1.25rem;">&#9749; Drinks</h3>
+          <div id="menu-drinks-grid" class="menu-grid">
+            <article class="menu-card"><div class="menu-card-header"><h3>Espresso</h3><span class="menu-price">$3.50</span></div><p>Rich and bold</p></article>
+            <article class="menu-card"><div class="menu-card-header"><h3>Latte</h3><span class="menu-price">$4.50</span></div><p>Smooth with steamed milk</p></article>
+            <article class="menu-card"><div class="menu-card-header"><h3>Cappuccino</h3><span class="menu-price">$4.00</span></div><p>Perfect foam balance</p></article>
+            <article class="menu-card"><div class="menu-card-header"><h3>Hot Chocolate</h3><span class="menu-price">$4.00</span></div><p>Rich and creamy</p></article>
+            <article class="menu-card"><div class="menu-card-header"><h3>Iced Coffee</h3><span class="menu-price">$3.50</span></div><p>Refreshing cold brew</p></article>
+            <article class="menu-card"><div class="menu-card-header"><h3>Chai Latte</h3><span class="menu-price">$4.50</span></div><p>Spiced tea blend</p></article>
+          </div>
         </div>
-      </div>
 
-      <div class="menu-category" data-category="pastries" aria-labelledby="pastries-heading">
-        <h3 id="pastries-heading" style="text-align:center; margin-bottom:1.25rem;">&#129360; Pastries</h3>
-        <div class="menu-grid">
-          <article class="menu-card"><div class="menu-card-header"><h3>Croissant</h3><span class="menu-price">$3.00</span></div><p>Flaky and buttery</p></article>
-          <article class="menu-card"><div class="menu-card-header"><h3>Blueberry Muffin</h3><span class="menu-price">$3.50</span></div><p>Bursting with berries</p></article>
-          <article class="menu-card"><div class="menu-card-header"><h3>Cinnamon Roll</h3><span class="menu-price">$4.00</span></div><p>Sweet and gooey</p></article>
-          <article class="menu-card"><div class="menu-card-header"><h3>Chocolate Chip Cookie</h3><span class="menu-price">$2.50</span></div><p>Classic favorite</p></article>
-          <article class="menu-card"><div class="menu-card-header"><h3>Scone</h3><span class="menu-price">$3.00</span></div><p>Perfect with tea</p></article>
-          <article class="menu-card"><div class="menu-card-header"><h3>Danish Pastry</h3><span class="menu-price">$3.50</span></div><p>Fruity and sweet</p></article>
+        <div class="menu-category" data-category="pastries" aria-labelledby="pastries-heading">
+          <h3 id="pastries-heading" style="text-align:center; margin-bottom:1.25rem;">&#129360; Pastries</h3>
+          <div id="menu-pastries-grid" class="menu-grid">
+            <article class="menu-card"><div class="menu-card-header"><h3>Croissant</h3><span class="menu-price">$3.00</span></div><p>Flaky and buttery</p></article>
+            <article class="menu-card"><div class="menu-card-header"><h3>Blueberry Muffin</h3><span class="menu-price">$3.50</span></div><p>Bursting with berries</p></article>
+            <article class="menu-card"><div class="menu-card-header"><h3>Cinnamon Roll</h3><span class="menu-price">$4.00</span></div><p>Sweet and gooey</p></article>
+            <article class="menu-card"><div class="menu-card-header"><h3>Chocolate Chip Cookie</h3><span class="menu-price">$2.50</span></div><p>Classic favorite</p></article>
+            <article class="menu-card"><div class="menu-card-header"><h3>Scone</h3><span class="menu-price">$3.00</span></div><p>Perfect with tea</p></article>
+            <article class="menu-card"><div class="menu-card-header"><h3>Danish Pastry</h3><span class="menu-price">$3.50</span></div><p>Fruity and sweet</p></article>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="gallery" class="section container" aria-labelledby="gallery-heading">
       <h2 id="gallery-heading" class="section-title">Gallery</h2>
-      <div class="gallery-grid">
-        <figure class="gallery-item"><img src="https://images.unsplash.com/photo-1760175445000-0e01e193d1cd?w=1600&auto=format&fit=crop&q=85" alt="Warm ceramic coffee cup on a sunlit wooden cafe table" width="800" height="800" loading="lazy"><figcaption class="gallery-caption">Coffee Cup</figcaption></figure>
-        <figure class="gallery-item"><img src="https://images.unsplash.com/photo-1469631423273-6995642a6a40?w=1600&auto=format&fit=crop&q=85" alt="Specialty coffee shop bar counter with espresso machine and pendant lights" width="800" height="800" loading="lazy"><figcaption class="gallery-caption">Coffee Shop</figcaption></figure>
-        <figure class="gallery-item"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=1600&auto=format&fit=crop&q=85" alt="Freshly baked golden croissants and pastries" width="800" height="800" loading="lazy"><figcaption class="gallery-caption">Pastries</figcaption></figure>
-        <figure class="gallery-item"><img src="https://images.unsplash.com/photo-1607681034540-2c46cc71896d?w=1600&auto=format&fit=crop&q=85" alt="Freshly roasted coffee beans pouring into a cooling tray" width="800" height="800" loading="lazy"><figcaption class="gallery-caption">Coffee Beans</figcaption></figure>
-        <figure class="gallery-item"><img src="https://images.unsplash.com/photo-1544031064-9de80864ade5?w=1600&auto=format&fit=crop&q=85" alt="Cozy warm-lit coffee shop interior with wooden tables and chairs" width="800" height="800" loading="lazy"><figcaption class="gallery-caption">Coffee Shop Interior</figcaption></figure>
-        <figure class="gallery-item"><img src="https://images.unsplash.com/photo-1563311977-d285756282dc?w=1600&auto=format&fit=crop&q=85" alt="Close-up of rosetta latte art being poured into a ceramic cup" width="800" height="800" loading="lazy"><figcaption class="gallery-caption">Latte Art</figcaption></figure>
+      <div id="gallery-grid" class="gallery-grid">
+        <figure class="gallery-item"><img src="assets/coffee-cup.jpg" alt="Warm ceramic coffee cup on a sunlit wooden cafe table" width="800" height="800" loading="lazy"><figcaption class="gallery-caption">Coffee Cup</figcaption></figure>
+        <figure class="gallery-item"><img src="assets/coffee-shop-bar.jpg" alt="Specialty coffee shop bar counter with espresso machine and pendant lights" width="800" height="800" loading="lazy"><figcaption class="gallery-caption">Coffee Shop</figcaption></figure>
+        <figure class="gallery-item"><img src="assets/pastries.jpg" alt="Freshly baked golden croissants and pastries" width="800" height="800" loading="lazy"><figcaption class="gallery-caption">Pastries</figcaption></figure>
+        <figure class="gallery-item"><img src="assets/coffee-beans.jpg" alt="Freshly roasted coffee beans pouring into a cooling tray" width="800" height="800" loading="lazy"><figcaption class="gallery-caption">Coffee Beans</figcaption></figure>
+        <figure class="gallery-item"><img src="assets/cafe-interior.jpg" alt="Cozy warm-lit coffee shop interior with wooden tables and chairs" width="800" height="800" loading="lazy"><figcaption class="gallery-caption">Coffee Shop Interior</figcaption></figure>
+        <figure class="gallery-item"><img src="assets/latte-art.jpg" alt="Close-up of rosetta latte art being poured into a ceramic cup" width="800" height="800" loading="lazy"><figcaption class="gallery-caption">Latte Art</figcaption></figure>
       </div>
     </section>
 
@@ -301,10 +290,30 @@
         <div class="contact-card">
           <h3>Contact Information</h3>
           <ul class="contact-info-list">
-            <li><div><strong>Address:</strong> Thana Road, Faridpur Sadar, Faridpur</div></li>
-            <li><div><strong>Phone:</strong> <a href="tel:+8801613295859">+880 1613-295859</a></div></li>
-            <li><div><strong>Email:</strong> <a href="mailto:alamin.asdi4410@gmail.com">alamin.asdi4410@gmail.com</a></div></li>
-            <li><div><strong>Hours:</strong> Mon–Fri 7am–8pm, Sat–Sun 8am–9pm</div></li>
+            <li data-site-row="address">
+              <span class="contact-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8B4513" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <div><strong>Address:</strong> <span data-site="address">—</span></div>
+            </li>
+            <li data-site-row="phone">
+              <span class="contact-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8B4513" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <div><strong>Phone:</strong> <a data-site-phone href="#">—</a></div>
+            </li>
+            <li data-site-row="email">
+              <span class="contact-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8B4513" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </span>
+              <div><strong>Email:</strong> <a data-site-email href="#">—</a></div>
+            </li>
+            <li data-site-row="hours_summary">
+              <span class="contact-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8B4513" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+              <div><strong>Hours:</strong> <span data-site="hours_summary">Mon–Fri 7am–8pm, Sat–Sun 8am–9pm</span></div>
+            </li>
           </ul>
           <div class="contact-note">
             <strong>Walk-ins Welcome:</strong> Stop by for freshly brewed coffee, homemade pastries, or a quiet place to relax.
@@ -314,8 +323,8 @@
 
       <div id="find-us-map" class="map-card" style="margin-bottom: 2rem;">
         <h3 class="section-title">Find Us</h3>
-        <iframe class="map-frame" src="https://maps.google.com/maps?q=Thana+Road,+Faridpur+Sadar,+Faridpur&t=&z=15&ie=UTF8&iwloc=&output=embed" title="Map showing the location of Local Coffee Shop" loading="lazy"></iframe>
-        <p class="map-fallback"><a href="https://www.google.com/maps/search/?api=1&query=Thana+Road,+Faridpur+Sadar,+Faridpur,+Bangladesh" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></p>
+        <iframe class="map-frame" data-site-map-frame src="about:blank" title="Map showing the location of Local Coffee Shop" loading="lazy"></iframe>
+        <p class="map-fallback"><a data-site-map-link href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></p>
       </div>
 
       <div class="review-form-card">
@@ -332,7 +341,7 @@
       </div>
     </section>
 
-    <section class="section container" aria-labelledby="club-heading">
+    <section id="newsletter-section" class="section container" aria-labelledby="club-heading">
       <div class="newsletter-card">
         <div class="newsletter-copy">
           <h2 id="club-heading">Join the Morning Club</h2>
@@ -352,15 +361,15 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; 2026 Local Coffee Shop. All rights reserved.</p>
+      <p>&copy; 2026 <span data-site="brand_name">Local Coffee Shop</span>. All rights reserved.</p>
       <ul class="social-links">
-        <li><a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a></li>
-        <li><a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a></li>
-        <li><a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter">Twitter</a></li>
+        <li><a data-site-link="facebook_url" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a></li>
+        <li><a data-site-link="instagram_url" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a></li>
+        <li><a data-site-link="twitter_url" href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter">Twitter</a></li>
       </ul>
     </div>
   </footer>
 
-  <script src="script.js?v=11"></script>
+  <script src="script.js?v=20"></script>
 </body>
 </html>
