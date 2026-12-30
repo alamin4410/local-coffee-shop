@@ -1,15 +1,24 @@
 # OS
 .DS_Store
 Thumbs.db
+
 # Editors
 .vscode/
 .idea/
 *.swp
+
 # Logs and temp
 *.log
 tmp/
-# Secrets (none expected in this project, kept as a safety net)
+
+# Secrets & local bindings
 .env
 .env.*
+!.env.example
+.dev.vars
+*.key
+*.pem
 
+# Dependencies & Wrangler state
+node_modules/
 .wrangler/

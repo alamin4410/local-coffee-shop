@@ -1,10 +1,10 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "local-coffee-shop",
-  "main": "src/worker.js",
+  "main": "apps/api/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": {
-    "directory": "./coffee-shop-website",
+    "directory": "./apps/web",
     "binding": "ASSETS"
   },
   "d1_databases": [
